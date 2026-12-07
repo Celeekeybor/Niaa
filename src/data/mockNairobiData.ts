@@ -11,7 +11,7 @@ import {
 } from '../types/nia';
 
 export const ASSETS = {
-  heroVan: '/src/assets/images/nia_accessible_van_nairobi_1796132367269.jpg',
+  heroVan: '/src/assets/images/nia_nairobi_mobility_hero_1796633017842.jpg',
   caregiverGrace: '/src/assets/images/avatar_caregiver_grace_1796132367816.jpg',
   driverDavid: '/src/assets/images/avatar_driver_david_1796132367549.jpg',
   riderEsther: '/src/assets/images/avatar_rider_esther_1796132368999.jpg',

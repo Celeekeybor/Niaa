@@ -136,14 +136,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </article>
 
-        <figure className="lg:col-span-5 bg-[#062422] relative min-h-[260px] lg:min-h-[340px]">
+        <figure className="lg:col-span-5 bg-[#062422] relative min-h-[280px] lg:min-h-[360px]">
           {!imgFailed ? (
             <img
               src={ASSETS.heroVan}
-              alt="Trained Nairobi driver assisting a wheelchair passenger with a side-entry ramp into a white accessible minivan"
+              alt="Smiling Kenyan Nia driver assisting a wheelchair passenger along a lowered side ramp beside a clean white minivan under blooming Nairobi jacarandas"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-[#083D39] text-white">
@@ -153,12 +153,12 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               </div>
             </div>
           )}
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#062422]/95 via-[#062422]/65 to-transparent p-6 text-white">
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#062422]/90 via-[#062422]/50 to-transparent p-6 text-white">
             <div className="text-xs text-teal-200 font-semibold tracking-wide">
               Savanna Access Fleet · Kilimani &amp; Upper Hill
             </div>
             <div className="text-sm font-semibold mt-1 leading-snug">
-              Hydraulic lift &amp; 4-point tie-down vans with trained Kenyan drivers
+              Trained drivers, lowered side ramps, and 4-point wheelchair tie-downs
             </div>
           </figcaption>
         </figure>

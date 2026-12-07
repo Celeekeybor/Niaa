@@ -1661,7 +1661,9 @@ export default function App() {
     } catch (err) {
       setAuthActionError(getFriendlyAuthError(err));
     } finally {
-      setAuthActionBusy(false);
+      if (!authSyncLockRef.current) {
+        setAuthActionBusy(false);
+      }
     }
   };
 
@@ -1678,7 +1680,9 @@ export default function App() {
       pendingSignupInputRef.current = null;
       setAuthActionError(getFriendlyAuthError(err));
     } finally {
-      setAuthActionBusy(false);
+      if (!authSyncLockRef.current) {
+        setAuthActionBusy(false);
+      }
     }
   };
 
