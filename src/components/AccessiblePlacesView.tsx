@@ -198,13 +198,13 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
     <div className="space-y-6">
       <section
         aria-labelledby="places-directory-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-stone-200/80 dark:border-slate-800">
           <div className="nia-reading-constrain">
             <h1
               id="places-directory-heading"
-              className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight"
             >
               Accessible Places Directory (Nairobi)
             </h1>
@@ -270,7 +270,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
               <div
                 role="group"
                 aria-label="Filter by verification status"
-                className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+                className="flex flex-wrap items-center gap-1 p-1 bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-xl"
               >
                 {(
                   [
@@ -287,7 +287,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
                     onClick={() => setStateFilter(tab.id)}
                     className={`px-3 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all ${
                       stateFilter === tab.id
-                        ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                        ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                         : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                     }`}
                   >
@@ -328,7 +328,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="min-h-[44px] px-2.5 text-xs font-semibold text-[#C2410C] dark:text-orange-300 hover:underline"
+                  className="min-h-[44px] px-2.5 text-xs font-semibold text-[#C84B14] dark:text-orange-300 hover:underline"
                 >
                   Clear filters
                 </button>
@@ -357,8 +357,8 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
                     }
                     className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors ${
                       active
-                        ? 'bg-[#0F2942] dark:bg-teal-700 border-[#0F2942] dark:border-teal-500 text-white'
-                        : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700'
+                        ? 'bg-[#0B4F4A] dark:bg-teal-700 border-[#0B4F4A] dark:border-teal-500 text-white'
+                        : 'bg-white dark:bg-slate-800 border-stone-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-stone-50 dark:hover:bg-slate-700'
                     }`}
                   >
                     {feat.label}
@@ -376,7 +376,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
           role="status"
           aria-live="polite"
           aria-labelledby="places-empty-heading"
-          className="nia-card rounded-2xl p-10 text-center nia-surface space-y-4"
+          className="nia-card rounded-3xl p-10 text-center nia-surface space-y-4"
         >
           <div>
             <h2
@@ -394,7 +394,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
             <button
               type="button"
               onClick={clearAllFilters}
-              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-900 dark:hover:bg-teal-600 transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 transition-colors"
             >
               Reset All Filters
             </button>
@@ -424,7 +424,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
               <article
                 key={place.id}
                 aria-labelledby={`place-heading-${place.id}`}
-                className="nia-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 nia-surface hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
+                className="nia-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4 nia-surface hover:border-stone-300 dark:hover:border-slate-600 transition-colors"
               >
                 <div className="space-y-3.5">
                   {/* Metadata + Icon & Text 3-State Verification Status (never color alone) */}
@@ -454,7 +454,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/65 border border-slate-200/90 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200">
+                  <div className="p-3.5 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/65 border border-stone-200/90 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200">
                     <span className="font-semibold text-slate-900 dark:text-white">
                       Parking & Drop-Off Bay:{' '}
                     </span>
@@ -512,7 +512,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onBookRideToPlace(place)}
-                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors shadow-xs"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] transition-colors shadow-xs"
                     >
                       <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Book Ride Here</span>
@@ -692,7 +692,7 @@ export const AccessiblePlacesView: React.FC<AccessiblePlacesViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] transition-colors"
               >
                 Submit Accessibility Report
               </button>

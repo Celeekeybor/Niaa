@@ -91,7 +91,7 @@ export const MicPermissionExplainModal: React.FC<
             </li>
             <li className="flex items-start gap-2">
               <ShieldAlert
-                className="w-4 h-4 text-[#C2410C] dark:text-orange-300 shrink-0 mt-0.5"
+                className="w-4 h-4 text-[#C84B14] dark:text-orange-300 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <span>
@@ -290,7 +290,7 @@ export const DictationReviewModal: React.FC<DictationReviewModalProps> = ({
               onClick={() =>
                 onApply(editedText.trim(), selectedCorridor || undefined)
               }
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-bold hover:bg-slate-800 dark:hover:bg-teal-600 shadow-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-bold hover:bg-[#083D39] dark:hover:bg-teal-600 shadow-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               <span>Confirm & Apply to Field</span>
@@ -341,7 +341,7 @@ export const BookingActionConfirmModal: React.FC<
           <div className="flex items-center gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white ${
-                isCancel ? 'bg-red-700' : 'bg-[#C2410C]'
+                isCancel ? 'bg-red-700' : 'bg-[#C84B14]'
               }`}
             >
               {isCancel ? (
@@ -444,7 +444,7 @@ export const BookingActionConfirmModal: React.FC<
             <button
               type="button"
               onClick={onGoToPaymentStep}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-bold hover:bg-slate-800 dark:hover:bg-teal-600 shadow-xs transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-bold hover:bg-[#083D39] dark:hover:bg-teal-600 shadow-xs transition-colors"
             >
               Go to Step 6 Payment
             </button>
@@ -455,7 +455,7 @@ export const BookingActionConfirmModal: React.FC<
               className={`min-h-[44px] px-4 py-2 rounded-xl text-white text-xs font-bold shadow-xs transition-colors inline-flex items-center gap-1.5 ${
                 isCancel
                   ? 'bg-red-700 hover:bg-red-800'
-                  : 'bg-[#C2410C] hover:bg-[#9A3412]'
+                  : 'bg-[#C84B14] hover:bg-[#A53B0C]'
               }`}
             >
               <span>

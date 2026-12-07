@@ -157,15 +157,15 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
       {/* Header */}
       <section
         aria-labelledby="a11y-settings-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div className="nia-reading-constrain">
-          <div className="text-xs font-semibold text-[#0F2942] dark:text-teal-300">
+          <div className="text-xs font-semibold text-[#0B4F4A] dark:text-teal-300">
             WCAG 2.2 Level AA · Persistent Browser Preferences
           </div>
           <h1
             id="a11y-settings-heading"
-            className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight mt-1"
+            className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1"
           >
             Accessibility & Reading Settings
           </h1>
@@ -179,7 +179,7 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
         <button
           type="button"
           onClick={onResetSettings}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors shrink-0"
         >
           <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Reset to Defaults</span>
@@ -191,9 +191,9 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
         aria-label="Text size and spoken ride announcements"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6"
       >
-        <div className="lg:col-span-7 nia-card rounded-2xl p-6 sm:p-7 nia-surface space-y-4">
+        <div className="lg:col-span-7 nia-card rounded-3xl p-6 sm:p-7 nia-surface space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0F2942] text-white flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#0B4F4A] text-white flex items-center justify-center shrink-0">
               <Type className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
@@ -220,14 +220,14 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                     onClick={() => onUpdateSettings({ textScale: opt.id })}
                     className={`p-3.5 min-h-[48px] rounded-xl border text-left transition-colors ${
                       active
-                        ? 'border-[#0F2942] dark:border-teal-400 bg-[#0F2942] dark:bg-teal-900/60 text-white shadow-xs'
-                        : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/70'
+                        ? 'border-[#0B4F4A] dark:border-teal-400 bg-[#0B4F4A] dark:bg-teal-900/60 text-white shadow-xs'
+                        : 'border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:bg-[#FAF9F6] dark:hover:bg-slate-700/70'
                     }`}
                   >
                     <div className="text-sm font-bold">{opt.label}</div>
                     <div
                       className={`text-xs mt-0.5 ${
-                        active ? 'text-slate-100' : 'text-slate-600 dark:text-slate-300'
+                        active ? 'text-teal-50' : 'text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       {opt.hint}
@@ -239,9 +239,9 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
           </fieldset>
         </div>
 
-        <div className="lg:col-span-5 nia-card rounded-2xl p-6 sm:p-7 nia-surface flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 nia-card rounded-3xl p-6 sm:p-7 nia-surface flex flex-col justify-between space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#0B4F4A] text-white flex items-center justify-center shrink-0">
               {voiceAnnouncementsEnabled ? (
                 <Volume2 className="w-5 h-5" aria-hidden="true" />
               ) : (
@@ -267,8 +267,8 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
               onClick={onToggleVoiceAnnouncements}
               className={`w-full min-h-[48px] px-4 py-3 rounded-xl border text-sm font-semibold flex items-center justify-between transition-colors ${
                 voiceAnnouncementsEnabled
-                  ? 'bg-teal-700 border-teal-800 text-white hover:bg-teal-800 shadow-xs'
-                  : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'bg-[#0B4F4A] border-[#083D39] text-white hover:bg-[#083D39] shadow-xs'
+                  : 'bg-white dark:bg-slate-800 border-stone-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 hover:bg-[#FAF9F6] dark:hover:bg-slate-700'
               }`}
             >
               <span>
@@ -299,15 +299,15 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
       {/* Nia Voice Guide Settings Card */}
       <section
         aria-labelledby="nia-voice-guide-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface space-y-5"
+        className="nia-card rounded-3xl p-6 sm:p-7 nia-surface space-y-5"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-stone-200/80 dark:border-slate-800">
           <div className="flex items-start gap-3">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 settings.voiceGuideEnabled
-                  ? 'bg-[#0F2942] dark:bg-teal-700 text-white'
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                  ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white'
+                  : 'bg-stone-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
               }`}
             >
               {settings.voiceGuideEnabled ? (
@@ -340,8 +340,8 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
             }
             className={`min-h-[48px] px-4 py-2.5 rounded-xl border text-sm font-semibold inline-flex items-center justify-between gap-3 shrink-0 transition-colors ${
               settings.voiceGuideEnabled
-                ? 'bg-[#0F2942] dark:bg-teal-700 border-[#0F2942] dark:border-teal-500 text-white hover:bg-slate-800 shadow-xs'
-                : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700'
+                ? 'bg-[#0B4F4A] dark:bg-teal-700 border-[#083D39] dark:border-teal-500 text-white hover:bg-[#083D39] shadow-xs'
+                : 'bg-white dark:bg-slate-800 border-stone-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 hover:bg-[#FAF9F6] dark:hover:bg-slate-700'
             }`}
           >
             <span>
@@ -355,8 +355,8 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-7 space-y-3">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="text-xs font-bold text-[#0F2942] dark:text-teal-300">
+            <div className="p-4 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700 space-y-2">
+              <div className="text-xs font-bold text-[#0B4F4A] dark:text-teal-300">
                 Current Section · {currentSectionLabel}
               </div>
               <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
@@ -375,9 +375,9 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                     speakWithBrowserVoice(currentInstruction);
                   }
                 }}
-                className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2 disabled:opacity-50 transition-colors"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2 disabled:opacity-50 transition-colors"
               >
-                <Volume2 className="w-4 h-4 text-teal-700 dark:text-teal-300" aria-hidden="true" />
+                <Volume2 className="w-4 h-4 text-[#0B4F4A] dark:text-teal-300" aria-hidden="true" />
                 <span>Repeat Current Instruction</span>
               </button>
 
@@ -391,9 +391,9 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                     stopBrowserSpeech();
                   }
                 }}
-                className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2 disabled:opacity-50 transition-colors"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 inline-flex items-center gap-2 disabled:opacity-50 transition-colors"
               >
-                <Square className="w-3.5 h-3.5 text-[#C2410C] dark:text-orange-300" aria-hidden="true" />
+                <Square className="w-3.5 h-3.5 text-[#C84B14] dark:text-orange-300" aria-hidden="true" />
                 <span>Stop Speaking</span>
               </button>
             </div>
@@ -406,7 +406,7 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
             )}
           </div>
 
-          <div className="lg:col-span-5 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-3">
+          <div className="lg:col-span-5 p-4 rounded-2xl border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/50 space-y-3">
             <div className="flex items-start gap-2.5">
               <div
                 className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
@@ -504,9 +504,9 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
       {/* 2-9 Feature Toggles */}
       <section
         aria-labelledby="a11y-toggles-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface space-y-5"
+        className="nia-card rounded-3xl p-6 sm:p-7 nia-surface space-y-5"
       >
-        <div className="pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="pb-4 border-b border-stone-200/80 dark:border-slate-800">
           <h2
             id="a11y-toggles-heading"
             className="font-display text-lg font-bold text-slate-900 dark:text-white"
@@ -526,18 +526,18 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
             return (
               <div
                 key={item.key}
-                className={`p-4 rounded-xl border transition-colors flex flex-col justify-between gap-4 ${
+                className={`p-4 rounded-2xl border transition-colors flex flex-col justify-between gap-4 ${
                   enabled
-                    ? 'border-teal-700 dark:border-teal-400 bg-teal-50/60 dark:bg-teal-950/40'
-                    : 'border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/40'
+                    ? 'border-[#0B4F4A] dark:border-teal-400 bg-[#0B4F4A]/[0.05] dark:bg-teal-950/40'
+                    : 'border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/40'
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <div
                     className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                       enabled
-                        ? 'bg-teal-700 text-white'
-                        : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+                        ? 'bg-[#0B4F4A] text-white'
+                        : 'bg-stone-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
                     }`}
                   >
                     <Icon className="w-4 h-4" aria-hidden="true" />
@@ -559,8 +559,8 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                   onClick={() => onUpdateSettings({ [item.key]: !enabled })}
                   className={`w-full min-h-[44px] px-4 py-2 rounded-xl border text-xs font-semibold flex items-center justify-between transition-colors ${
                     enabled
-                      ? 'bg-[#0F2942] dark:bg-teal-700 border-[#0F2942] dark:border-teal-500 text-white shadow-xs'
-                      : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-[#0B4F4A] dark:bg-teal-700 border-[#083D39] dark:border-teal-500 text-white shadow-xs'
+                      : 'bg-white dark:bg-slate-900 border-stone-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-[#FAF9F6] dark:hover:bg-slate-800'
                   }`}
                 >
                   <span>{enabled ? 'Active' : 'Off'}</span>
@@ -580,8 +580,8 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
         aria-labelledby="a11y-at-heading"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6"
       >
-        <article className="lg:col-span-7 nia-card rounded-2xl p-6 sm:p-7 nia-surface space-y-4 nia-reading-constrain">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F2942] dark:text-teal-300">
+        <article className="lg:col-span-7 nia-card rounded-3xl p-6 sm:p-7 nia-surface space-y-4 nia-reading-constrain">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0B4F4A] dark:text-teal-300">
             <Eye className="w-4 h-4" aria-hidden="true" />
             <span>External Assistive Technology Support</span>
           </div>
@@ -597,7 +597,7 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
           </p>
 
           <dl className="space-y-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <dt className="font-bold text-slate-900 dark:text-white">
                 NVDA Screen Reader (Windows) & Keyboard Navigation
               </dt>
@@ -607,7 +607,7 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                 trapping inside dialogs, and visible focus outlines.
               </dd>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <dt className="font-bold text-slate-900 dark:text-white">
                 Google Live Transcribe (Deaf & Hard-of-Hearing Support)
               </dt>
@@ -618,7 +618,7 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                 using Google Live Transcribe on Android.
               </dd>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <dt className="font-bold text-slate-900 dark:text-white">
                 Microsoft Immersive Reader & Built-In Reading Mode
               </dt>
@@ -630,7 +630,7 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
                 credentials and an OAuth token server endpoint.
               </dd>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div className="p-3.5 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <dt className="font-bold text-slate-900 dark:text-white">
                 Microsoft Seeing AI & Windows High Contrast Mode
               </dt>
@@ -645,9 +645,9 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
 
         <aside
           aria-labelledby="a11y-sim-scope-heading"
-          className="lg:col-span-5 nia-card rounded-2xl p-6 sm:p-7 nia-surface space-y-4"
+          className="lg:col-span-5 nia-card rounded-3xl p-6 sm:p-7 nia-surface space-y-4"
         >
-          <div className="text-xs font-semibold text-[#C2410C] dark:text-orange-400">
+          <div className="text-xs font-semibold text-[#C84B14] dark:text-orange-400">
             Transparency · Hackathon Prototype Scope
           </div>
           <h2
@@ -662,20 +662,20 @@ export const AccessibilitySettingsView: React.FC<AccessibilitySettingsViewProps>
             run live on Firebase:
           </p>
           <ul className="space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
-            <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <li className="p-3 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <strong className="text-slate-900 dark:text-white block">
                 Live (Real): Firebase Auth & Firestore Account Records
               </strong>
               Google sign-in, role selection, and PII-separated account storage run against Firebase.
             </li>
-            <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <li className="p-3 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <strong className="text-slate-900 dark:text-white block">
                 Simulated: M-Pesa STK Push Payments
               </strong>
               Validates Kenyan mobile formatting and simulates Safaricom Daraja STK authorization
               without charging real money (Daraja API consumer key/secret required in production).
             </li>
-            <li className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <li className="p-3 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
               <strong className="text-slate-900 dark:text-white block">
                 Simulated: Live Driver GPS, Routing & One-Tap SOS Dispatch
               </strong>

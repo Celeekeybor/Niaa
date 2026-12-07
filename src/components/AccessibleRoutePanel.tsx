@@ -70,7 +70,7 @@ export const AccessibleRoutePanel: React.FC<AccessibleRoutePanelProps> = ({
   return (
     <section
       aria-labelledby="route-calculator-heading"
-      className="nia-card rounded-2xl p-6 sm:p-7 space-y-5 nia-surface"
+      className="nia-card rounded-3xl p-6 sm:p-7 space-y-5 nia-surface"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
@@ -324,9 +324,9 @@ export const AccessibleRoutePanel: React.FC<AccessibleRoutePanelProps> = ({
                       r={isStart || isEnd ? 8.5 : onRoute ? 6 : 4.5}
                       fill={
                         isStart
-                          ? '#0F2942'
+                          ? '#0B4F4A'
                           : isEnd
-                          ? '#C2410C'
+                          ? '#C84B14'
                           : onRoute
                           ? '#14b8a6'
                           : '#64748b'

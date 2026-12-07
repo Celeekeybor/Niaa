@@ -19,6 +19,7 @@ import {
 import { ASSETS } from '../data/mockNairobiData';
 import { AccessibilitySettings, MobilityFocus, UserRole } from '../types/nia';
 import { AccountRegistrationInput } from '../services/userAccountService';
+import { NiaLogo } from './NiaLogo';
 
 interface AuthGateProps {
   a11ySettings: AccessibilitySettings;
@@ -339,7 +340,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
   const roleCtx = ROLE_FIELD_CONTEXT[role];
 
   return (
-    <div className="min-h-screen bg-[#f4f6f8] dark:bg-[#08101c] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F6F5F0] dark:bg-[#0B1117] text-slate-900 dark:text-slate-100 flex flex-col">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -347,26 +348,40 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         Skip directly to Sign In or Create Account
       </a>
 
-      {/* Clean Top Bar (stays in normal flow on narrow/zoomed screens to protect viewport height) */}
-      <header className="lg:sticky lg:top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 py-3 nia-surface">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      {/* Clean Editorial Header */}
+      <header className="px-4 sm:px-8 pt-5 pb-3">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <a
             href="#main-content"
-            className="font-display text-2xl font-extrabold tracking-tight text-[#0F2942] dark:text-white whitespace-nowrap shrink-0 focus-visible:rounded-md"
+            className="whitespace-nowrap shrink-0 focus-visible:rounded-xl"
+            aria-label="Nia home"
           >
-            Nia
+            <NiaLogo size="md" showTagline />
           </a>
 
-          <div
-            role="group"
+          <button
+            type="button"
+            onClick={() => setShowQuickA11y((v) => !v)}
+            aria-expanded={showQuickA11y}
+            aria-controls="auth-a11y-drawer"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl border border-stone-300/90 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 text-xs font-semibold hover:bg-white dark:hover:bg-slate-800 whitespace-nowrap shrink-0 transition-colors shadow-xs"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#0B4F4A] dark:text-teal-300 shrink-0" aria-hidden="true" />
+            <span>Accessibility &amp; Display</span>
+          </button>
+        </div>
+
+        {showQuickA11y && (
+          <section
+            id="auth-a11y-drawer"
             aria-label="Reading and visual comfort settings"
-            className="flex flex-wrap items-center gap-2"
+            className="max-w-7xl mx-auto mt-3 p-3.5 rounded-2xl nia-card nia-surface flex flex-wrap items-center gap-2"
           >
             <button
               type="button"
               onClick={cycleTextScale}
               aria-label={`Change text size, currently ${a11ySettings.textScale}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold hover:bg-stone-50 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 transition-colors"
             >
               <Type className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
@@ -387,8 +402,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               aria-pressed={a11ySettings.highContrast}
               className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
                 a11ySettings.highContrast
-                  ? 'bg-[#0F2942] text-white border-[#0F2942] dark:bg-teal-700 dark:border-teal-400 shadow-xs'
-                  : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'bg-[#0B4F4A] text-white border-[#0B4F4A] dark:bg-teal-700 dark:border-teal-400'
+                  : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-stone-300 dark:border-slate-600 hover:bg-stone-50 dark:hover:bg-slate-700'
               }`}
             >
               <Contrast className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -403,8 +418,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               aria-pressed={a11ySettings.darkMode}
               className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
                 a11ySettings.darkMode
-                  ? 'bg-[#0F2942] text-white border-teal-400 shadow-xs'
-                  : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'bg-[#0B4F4A] text-white border-teal-400'
+                  : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-stone-300 dark:border-slate-600 hover:bg-stone-50 dark:hover:bg-slate-700'
               }`}
             >
               {a11ySettings.darkMode ? (
@@ -412,34 +427,14 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               ) : (
                 <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               )}
-              <span>{a11ySettings.darkMode ? 'Light' : 'Dark'}</span>
+              <span>{a11ySettings.darkMode ? 'Light Mode' : 'Dark Mode'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setShowQuickA11y((v) => !v)}
-              aria-expanded={showQuickA11y}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 transition-colors"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>More Options</span>
-            </button>
-          </div>
-        </div>
-
-        {showQuickA11y && (
-          <section
-            aria-label="Quick accessibility preferences"
-            className="max-w-6xl mx-auto mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2.5"
-          >
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 mr-1">
-              Quick Access Preferences:
-            </span>
             {[
-              { key: 'dyslexiaFont' as const, label: 'Dyslexia-Friendly Font' },
+              { key: 'dyslexiaFont' as const, label: 'Dyslexia Font' },
               { key: 'largeButtons' as const, label: 'Larger Buttons' },
               { key: 'reducedMotion' as const, label: 'Reduced Motion' },
-              { key: 'increasedSpacing' as const, label: 'Increased Spacing' },
+              { key: 'increasedSpacing' as const, label: 'Extra Spacing' },
               {
                 key: 'visualCaptionsAndTextPref' as const,
                 label: 'Visual Captions',
@@ -455,8 +450,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   onClick={() => onUpdateA11ySettings({ [item.key]: !active })}
                   className={`px-3 py-1.5 min-h-[44px] rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-teal-700 text-white border-teal-800 dark:border-teal-400 shadow-xs'
-                      : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700'
+                      ? 'bg-[#0B4F4A] text-white border-[#0B4F4A] dark:bg-teal-700 dark:border-teal-400'
+                      : 'bg-stone-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:bg-stone-100 dark:hover:bg-slate-700'
                   }`}
                 >
                   {item.label}: {active ? 'On' : 'Off'}
@@ -467,109 +462,101 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         )}
       </header>
 
-      {/* Main Split Workspace Gate */}
+      {/* Main Split Editorial Gate */}
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 flex flex-col justify-center py-6 sm:py-10 px-4 sm:px-8"
+        className="flex-1 flex flex-col justify-center py-4 sm:py-8 px-4 sm:px-8"
       >
-        <div className="max-w-6xl w-full mx-auto space-y-5">
+        <div className="max-w-7xl w-full mx-auto space-y-5">
           {/* Mobile / Zoom Quick Jump to Sign-In */}
           <div className="lg:hidden flex items-center justify-between gap-3 px-1">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Nairobi · Accessible Mobility & Places
+              Nairobi · Accessible Mobility
             </span>
             <a
               href="#auth-card"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-[#C2410C] text-white text-xs font-bold hover:bg-[#9A3412] shadow-xs transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-[#C84B14] text-white text-xs font-bold hover:bg-[#A53B0C] transition-colors whitespace-nowrap shrink-0"
             >
               <span>{pendingProfileUser ? 'Finish Setup' : 'Sign In'}</span>
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-            {/* Left Column: Nairobi Accessibility Context & Hero Photo */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            {/* Left Column: Full-Bleed Architectural Nairobi Photography Showcase */}
             <section
               aria-labelledby="auth-hero-heading"
-              className="lg:col-span-6 flex flex-col justify-between nia-card rounded-2xl overflow-hidden nia-surface"
+              className="lg:col-span-7 relative rounded-3xl overflow-hidden bg-[#083D39] min-h-[380px] sm:min-h-[460px] lg:min-h-[580px] flex flex-col justify-end shadow-lg border border-black/5 dark:border-white/10"
             >
-              <div className="relative h-60 sm:h-72 bg-[#0F2942]">
-                {!imageFailed ? (
-                  <img
-                    src={ASSETS.heroVan}
-                    alt="Accessible Nia vehicle with a deployed rear hydraulic wheelchair ramp on a Nairobi street"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImageFailed(true)}
-                    className="w-full h-full object-cover"
+              {!imageFailed ? (
+                <img
+                  src={ASSETS.heroVan}
+                  alt="Accessible Nia vehicle with a deployed side wheelchair ramp on a sunlit tree-lined Nairobi street"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageFailed(true)}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-[#083D39] text-white">
+                  <Accessibility
+                    className="w-12 h-12 text-teal-200 mb-2"
+                    aria-hidden="true"
                   />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-slate-800 text-white">
-                    <Accessibility
-                      className="w-10 h-10 text-teal-300 mb-2"
-                      aria-hidden="true"
-                    />
-                    <div className="font-display text-sm font-semibold">
-                      Nia Accessible Fleet · Nairobi
-                    </div>
+                  <div className="font-display text-sm font-semibold">
+                    Nia Accessible Fleet · Nairobi
                   </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-transparent flex flex-col justify-end p-6 sm:p-7">
-                  <div className="text-xs font-semibold text-teal-200">
-                    Nairobi · Accessible Mobility & Verified Places
+                </div>
+              )}
+
+              {/* Warm Emerald-Charcoal Editorial Scrim */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#062422]/95 via-[#062422]/55 to-black/15"
+              />
+
+              <div className="relative z-10 p-6 sm:p-9 space-y-6">
+                <div className="max-w-xl space-y-3">
+                  <div className="text-xs font-semibold uppercase tracking-widest text-teal-200/95">
+                    Nairobi · Verified Accessible Transport
                   </div>
                   <h1
                     id="auth-hero-heading"
-                    className="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5 leading-tight [text-wrap:balance]"
+                    className="font-display text-2xl sm:text-4xl font-extrabold text-white leading-[1.12] tracking-tight"
+                    style={{ textWrap: 'balance' }}
                   >
-                    Dignified, reliable travel built around your mobility needs.
+                    Dignified travel built around your mobility needs.
                   </h1>
+                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Every trip carries your wheelchair, boarding window, escort, and communication preferences upfront—so no rider is ever stranded at the kerb.
+                  </p>
                 </div>
-              </div>
 
-              <div className="p-6 sm:p-7 space-y-5 flex-1 flex flex-col justify-between">
-                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 nia-muted leading-relaxed nia-reading-constrain">
-                  Every Nia trip carries the passenger’s wheelchair, boarding time,
-                  escort, and communication preferences upfront so no rider is ever
-                  left stranded at the kerb. Works with keyboard navigation and
-                  screen readers without changing settings first.
-                </p>
-
-                <ol className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800">
-                  {HERO_CAPABILITIES.map((cap) => {
-                    const Icon = cap.icon;
-                    return (
-                      <li
-                        key={cap.index}
-                        className="py-3.5 first:pt-4 last:pb-1 flex items-start gap-3.5"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200 flex items-center justify-center shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4" aria-hidden="true" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                            <span className="font-mono text-xs text-teal-800 dark:text-teal-300 mr-1.5">
-                              {cap.index}
-                            </span>
-                            {cap.title}
-                          </div>
-                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 nia-muted mt-0.5 leading-relaxed">
-                            {cap.detail}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
+                {/* Compact Glass Capability Strip */}
+                <ol className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                  {HERO_CAPABILITIES.map((cap) => (
+                    <li
+                      key={cap.index}
+                      className="rounded-2xl bg-white/12 backdrop-blur-md border border-white/15 px-4 py-3 text-white"
+                    >
+                      <div className="font-mono text-[11px] font-semibold text-teal-200">
+                        {cap.index}
+                      </div>
+                      <div className="text-xs font-bold leading-snug mt-0.5">
+                        {cap.title}
+                      </div>
+                    </li>
+                  ))}
                 </ol>
               </div>
             </section>
 
-            {/* Right Column: Login & Sign Up Card */}
+            {/* Right Column: Airy Login & Sign Up Card */}
             <section
               id="auth-card"
               tabIndex={-1}
               aria-label="Sign in or create Nia account"
-              className="lg:col-span-6 nia-card rounded-2xl p-6 sm:p-8 nia-surface flex flex-col justify-between focus:outline-none"
+              className="lg:col-span-5 nia-card rounded-3xl p-6 sm:p-9 nia-surface flex flex-col justify-between focus:outline-none"
             >
               {pendingProfileUser ? (
                 <form onSubmit={handleSignupSubmit} className="space-y-5" noValidate>
@@ -665,8 +652,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             }
                             className={`p-3 min-h-[52px] rounded-xl border text-left transition-colors flex items-start gap-2.5 ${
                               active
-                                ? 'border-[#0F2942] dark:border-teal-400 bg-teal-50/80 dark:bg-teal-950/50 text-slate-900 dark:text-white shadow-xs'
-                                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100'
+                                ? 'border-[#0B4F4A] dark:border-teal-400 bg-[#0B4F4A]/[0.07] dark:bg-teal-950/50 text-slate-900 dark:text-white shadow-xs'
+                                : 'border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100'
                             }`}
                           >
                             <Icon
@@ -790,7 +777,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   <button
                     type="submit"
                     disabled={isBusy}
-                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C2410C] text-white text-sm font-bold hover:bg-[#9A3412] shadow-xs disabled:opacity-60 transition-colors"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C84B14] text-white text-sm font-bold hover:bg-[#A53B0C] shadow-xs disabled:opacity-60 transition-colors"
                   >
                     <span>
                       {isBusy ? 'Saving account...' : 'Save Account & Enter Nia'}
@@ -825,7 +812,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         else signupTabRef.current?.focus();
                       }
                     }}
-                    className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+                    className="grid grid-cols-2 gap-1.5 p-1 bg-stone-100 dark:bg-slate-800 border border-stone-200/80 dark:border-slate-700 rounded-xl"
                   >
                     <button
                       ref={loginTabRef}
@@ -841,7 +828,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       }}
                       className={`py-2.5 px-3 min-h-[44px] rounded-lg text-sm font-bold transition-colors whitespace-nowrap ${
                         mode === 'login'
-                          ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                          ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                           : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                       }`}
                     >
@@ -861,7 +848,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       }}
                       className={`py-2.5 px-3 min-h-[44px] rounded-lg text-sm font-bold transition-colors whitespace-nowrap ${
                         mode === 'signup'
-                          ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                          ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                           : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                       }`}
                     >
@@ -875,7 +862,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       id="auth-error-alert"
                       role="alert"
                       tabIndex={-1}
-                      className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-700 text-xs sm:text-sm text-red-900 dark:text-red-100 flex items-start gap-2.5 focus:outline-3 focus:outline-[#c2410c] focus:outline-offset-2 dark:focus:outline-[#fb923c]"
+                      className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-700 text-xs sm:text-sm text-red-900 dark:text-red-100 flex items-start gap-2.5 focus:outline-3 focus:outline-[#c84b14] focus:outline-offset-2 dark:focus:outline-[#fb923c]"
                     >
                       <AlertCircle
                         className="w-4 h-4 text-red-700 dark:text-red-300 shrink-0 mt-0.5"
@@ -890,19 +877,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       id="panel-login"
                       role="tabpanel"
                       aria-labelledby="tab-login"
-                      className="space-y-6"
+                      className="space-y-6 pt-2"
                     >
-                      <div className="space-y-1.5">
-                        <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-                          Sign in to Nia
+                      <div className="space-y-2">
+                        <h2 className="font-display text-2xl sm:text-[1.65rem] font-extrabold text-slate-900 dark:text-white tracking-tight">
+                          Welcome back to Nia
                         </h2>
                         <p className="text-sm text-slate-600 dark:text-slate-300 nia-muted leading-relaxed">
-                          Access your saved mobility profiles, scheduled Nairobi
-                          rides, live caregiver alerts, and partner portals.
+                          Access saved mobility profiles, scheduled Nairobi rides, live caregiver alerts, and partner portals.
                         </p>
                       </div>
 
-                      <div className="space-y-3 py-2">
+                      <div className="space-y-3 py-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -910,35 +896,25 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             void onLoginWithGoogle();
                           }}
                           disabled={isBusy}
-                          className="w-full min-h-[48px] inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-sm font-bold hover:bg-slate-800 dark:hover:bg-teal-600 shadow-xs disabled:opacity-60 transition-colors"
+                          className="w-full min-h-[50px] inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-sm font-bold hover:bg-[#083D39] dark:hover:bg-teal-600 shadow-sm disabled:opacity-60 transition-all"
                         >
-                          <GoogleMark />
+                          <span className="w-6 h-6 rounded-md bg-white flex items-center justify-center shrink-0">
+                            <GoogleMark />
+                          </span>
                           <span>
                             {isBusy
                               ? 'Signing in with Google...'
                               : 'Continue with Google'}
                           </span>
                         </button>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 nia-muted text-center leading-relaxed">
-                          Protected by Firebase Authentication. First-time users
-                          complete a quick 1-step role setup.{' '}
-                          {typeof window !== 'undefined' && (
-                            <a
-                              href={window.location.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-semibold text-[#0F2942] dark:text-teal-300 underline"
-                            >
-                              Open in full browser tab
-                              <span className="sr-only"> (opens in new tab)</span>
-                            </a>
-                          )}
+                        <p className="text-xs text-slate-500 dark:text-slate-400 nia-muted text-center leading-relaxed">
+                          Secured with Firebase Authentication · 1-step role setup for first-time visitors
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                      <div className="pt-5 border-t border-stone-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                         <span>
-                          New to Nia as a rider, caregiver, driver, employer, or clinic?
+                          New to Nia?
                         </span>
                         <button
                           type="button"
@@ -946,9 +922,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             setMode('signup');
                             setLocalError(null);
                           }}
-                          className="min-h-[44px] px-3 py-2 rounded-xl font-bold text-[#C2410C] dark:text-orange-300 hover:underline whitespace-nowrap shrink-0"
+                          className="min-h-[44px] px-3 py-2 rounded-xl font-bold text-[#C84B14] dark:text-orange-300 hover:underline whitespace-nowrap shrink-0"
                         >
-                          Create account →
+                          Create an account →
                         </button>
                       </div>
                     </div>
@@ -1020,15 +996,15 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                                 }
                                 className={`p-3 min-h-[52px] rounded-xl border text-left transition-colors flex items-start gap-2.5 ${
                                   active
-                                    ? 'border-[#0F2942] dark:border-teal-400 bg-teal-50/80 dark:bg-teal-950/50 text-slate-900 dark:text-white shadow-xs'
-                                    : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100'
+                                    ? 'border-[#0B4F4A] dark:border-teal-400 bg-emerald-950/[0.04] dark:bg-teal-950/50 text-slate-900 dark:text-white shadow-xs'
+                                    : 'border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700/70 text-slate-800 dark:text-slate-100'
                                 }`}
                               >
                                 <Icon
                                   className={`w-4 h-4 shrink-0 mt-0.5 ${
                                     active
-                                      ? 'text-teal-700 dark:text-teal-300'
-                                      : 'text-slate-600 dark:text-slate-300'
+                                      ? 'text-[#0B4F4A] dark:text-teal-300'
+                                      : 'text-slate-500 dark:text-slate-300'
                                   }`}
                                   aria-hidden="true"
                                 />
@@ -1145,44 +1121,31 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       <button
                         type="submit"
                         disabled={isBusy}
-                        className="w-full min-h-[48px] inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-[#C2410C] text-white text-sm font-bold hover:bg-[#9A3412] shadow-xs disabled:opacity-60 transition-colors"
+                        className="w-full min-h-[50px] inline-flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-[#C84B14] text-white text-sm font-bold hover:bg-[#A53B0C] shadow-sm disabled:opacity-60 transition-colors"
                       >
-                        <GoogleMark />
+                        <span className="w-6 h-6 rounded-md bg-white flex items-center justify-center shrink-0">
+                          <GoogleMark />
+                        </span>
                         <span>
                           {isBusy ? 'Creating Nia account...' : 'Sign Up with Google'}
                         </span>
                       </button>
-                      {typeof window !== 'undefined' && (
-                        <p className="text-xs text-slate-600 dark:text-slate-300 nia-muted text-center">
-                          If Google popup is blocked inside an embedded preview,{' '}
-                          <a
-                            href={window.location.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-[#0F2942] dark:text-teal-300 underline"
-                          >
-                            open Nia in a full browser tab
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                          .
-                        </p>
-                      )}
                     </form>
                   )}
                 </div>
               )}
 
-              <div className="pt-4 mt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 nia-muted flex flex-wrap items-center justify-between gap-2">
-                <span>Nairobi, Kenya · Persons with Disabilities Act 2025 ready</span>
-                <span>Private contact details are owner-restricted</span>
+              <div className="pt-4 mt-6 border-t border-stone-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 nia-muted flex flex-wrap items-center justify-between gap-2">
+                <span>Nairobi, Kenya · PWD Act 2025 ready</span>
+                <span>Owner-restricted privacy</span>
               </div>
             </section>
           </div>
         </div>
       </main>
 
-      <footer className="border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-4 sm:px-8 py-3.5 text-xs text-slate-600 dark:text-slate-300 text-center nia-surface">
-        Nia · Accessible Mobility & Verified Places in Nairobi
+      <footer className="px-4 sm:px-8 py-4 text-xs text-slate-500 dark:text-slate-400 text-center">
+        Nia · Accessible Mobility &amp; Verified Places in Nairobi
       </footer>
     </div>
   );

@@ -57,9 +57,9 @@ export class ErrorBoundary extends Component<
       return (
         <main
           role="alert"
-          className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6"
+          className="min-h-screen bg-[#F6F5F0] dark:bg-[#0B1117] text-slate-900 dark:text-slate-100 flex items-center justify-center p-6"
         >
-          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 space-y-4 nia-surface">
+          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 rounded-3xl p-7 space-y-4 nia-surface shadow-sm">
             <div className="flex items-start gap-3">
               <AlertTriangle
                 className="w-5 h-5 text-red-700 dark:text-red-400 shrink-0 mt-0.5"
@@ -77,7 +77,7 @@ export class ErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReset}
-              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-teal-600 transition-colors"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 transition-colors"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Reload Nia</span>

@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { NiaUserAccount, UserRole, WorkspaceView } from '../types/nia';
+import { NiaLogo } from './NiaLogo';
 
 interface SidebarProps {
   activeView: WorkspaceView;
@@ -42,55 +43,46 @@ const ROLE_LABELS: Record<UserRole, string> = {
 const NAV_ITEMS: Array<{
   id: WorkspaceView;
   label: string;
-  roleHint: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   {
     id: 'overview',
-    label: 'Overview & How It Works',
-    roleHint: 'Home & Nairobi context',
+    label: 'Overview',
     icon: LayoutDashboard,
   },
   {
     id: 'book',
     label: 'Book & Profiles',
-    roleHint: 'Rider & Caregiver',
     icon: CalendarClock,
   },
   {
     id: 'tracking',
-    label: 'Live Tracking & My Rides',
-    roleHint: 'Alerts, messages & ratings',
+    label: 'Live Tracking & Rides',
     icon: Compass,
   },
   {
     id: 'places',
     label: 'Accessible Places',
-    roleHint: 'Audited Nairobi directory',
     icon: MapPin,
   },
   {
     id: 'driver',
     label: 'Driver & Partner Desk',
-    roleHint: 'Dispatch & Training',
     icon: ShieldCheck,
   },
   {
     id: 'employer',
-    label: 'Employer Quota Portal',
-    roleHint: 'PWD Act 2025 (5%)',
+    label: 'Employer Quota',
     icon: Building2,
   },
   {
     id: 'hospital',
     label: 'Hospital Referrals',
-    roleHint: 'Physio schedules',
     icon: Stethoscope,
   },
   {
     id: 'accessibility',
     label: 'Accessibility Settings',
-    roleHint: 'Text, contrast, spacing',
     icon: SlidersHorizontal,
   },
 ];
@@ -227,41 +219,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
         type="button"
         aria-current={isActive ? 'page' : undefined}
         onClick={() => handleSelect(item.id)}
-        className={`w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors ${
+        className={`relative w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left transition-all ${
           isActive
-            ? 'bg-[#0F2942] dark:bg-teal-800/90 text-white shadow-xs'
-            : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/90 dark:hover:bg-slate-800/70'
+            ? 'bg-[#0B4F4A]/10 dark:bg-teal-400/15 text-[#0B4F4A] dark:text-teal-200 font-semibold'
+            : 'text-slate-700 dark:text-slate-300 hover:bg-stone-100/90 dark:hover:bg-slate-800/70'
         }`}
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+        {isActive && (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#0B4F4A] dark:bg-teal-400"
+          />
+        )}
+        <span className="flex items-center gap-3 min-w-0">
+          <Icon
+            className={`w-4 h-4 shrink-0 ${
               isActive
-                ? 'bg-teal-600/90 text-white'
-                : 'bg-slate-100 dark:bg-slate-800 text-[#0F2942] dark:text-teal-300'
+                ? 'text-[#0B4F4A] dark:text-teal-300'
+                : 'text-slate-500 dark:text-slate-400'
             }`}
-          >
-            <Icon className="w-4 h-4" aria-hidden="true" />
-          </div>
-          <div className="min-w-0">
-            <div
-              className={`text-sm leading-tight truncate ${
-                isActive ? 'font-bold text-white' : 'font-semibold text-slate-900 dark:text-slate-100'
-              }`}
-            >
-              {item.label}
-            </div>
-            <div
-              className={`text-xs leading-snug truncate ${
-                isActive
-                  ? 'text-slate-200'
-                  : 'text-slate-500 dark:text-slate-400 nia-muted'
-              }`}
-            >
-              {item.roleHint}
-            </div>
-          </div>
-        </div>
+            aria-hidden="true"
+          />
+          <span className="text-sm truncate">
+            {item.label}
+          </span>
+        </span>
         {countText && (
           <span
             aria-label={
@@ -271,8 +253,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }
             className={`font-mono text-xs font-bold tabular-nums px-2 py-0.5 rounded-md shrink-0 ${
               isActive
-                ? 'bg-white/15 text-teal-200'
-                : 'bg-slate-100 dark:bg-slate-800 text-[#0F2942] dark:text-teal-300'
+                ? 'bg-[#0B4F4A] text-white dark:bg-teal-500 dark:text-slate-950'
+                : 'bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-teal-300'
             }`}
           >
             {countText}
@@ -283,48 +265,44 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-white dark:bg-slate-900 border-r border-slate-200/90 dark:border-slate-800 w-[min(276px,88vw)] nia-surface">
+    <div className="flex h-full flex-col justify-between bg-[#FCFCFA] dark:bg-[#0F1720] border-r border-stone-200/90 dark:border-slate-800 w-[min(264px,88vw)] nia-surface">
       <div className="flex-1 overflow-y-auto">
-        <header className="flex items-center justify-between px-5 py-4 border-b border-slate-200/80 dark:border-slate-800">
+        <header className="flex items-center justify-between px-5 py-4 border-b border-stone-200/70 dark:border-slate-800">
           <button
             type="button"
             onClick={() => handleSelect('overview')}
-            className="text-left focus-visible:rounded-md group min-h-[44px] flex flex-col justify-center"
+            className="text-left focus-visible:rounded-xl min-h-[44px] flex items-center"
+            aria-label="Nia overview"
           >
-            <span className="font-display text-2xl font-extrabold tracking-tight text-[#0F2942] dark:text-white block leading-none group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
-              Nia
-            </span>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 nia-muted block mt-1">
-              Accessible Nairobi Mobility
-            </span>
+            <NiaLogo size="sm" showTagline />
           </button>
           <button
             ref={closeMobileBtnRef}
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl"
+            className="lg:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-800 rounded-xl"
             aria-label="Close navigation menu"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </header>
 
-        <nav aria-label="Primary workspace navigation" className="p-3.5 space-y-4">
-          <div className="space-y-1">
-            <div className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Mobility & Places
+        <nav aria-label="Primary workspace navigation" className="p-3.5 space-y-5">
+          <div className="space-y-0.5">
+            <div className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Mobility &amp; Places
             </div>
             {coreNavItems.map(renderNavItem)}
           </div>
 
-          <div className="space-y-1 pt-2 border-t border-slate-200/70 dark:border-slate-800">
-            <div className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Partners & Clinics
+          <div className="space-y-0.5 pt-3 border-t border-stone-200/70 dark:border-slate-800">
+            <div className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Partners &amp; Clinics
             </div>
             {partnerNavItems.map(renderNavItem)}
           </div>
 
-          <div className="space-y-1 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+          <div className="space-y-0.5 pt-3 border-t border-stone-200/70 dark:border-slate-800">
             {prefNavItems.map(renderNavItem)}
           </div>
         </nav>
@@ -332,28 +310,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <section
         aria-label="Voice announcements, emergency assistance, and account controls"
-        className="p-3.5 border-t border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 space-y-2 nia-surface"
+        className="p-3.5 border-t border-stone-200/80 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/70 space-y-2 nia-surface"
       >
         <button
           type="button"
           role="switch"
           aria-checked={voiceAnnouncementsEnabled}
           onClick={onToggleVoiceAnnouncements}
-          className="w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 transition-colors"
+          className="w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 transition-colors"
         >
           <span className="inline-flex items-center gap-2 min-w-0">
             {voiceAnnouncementsEnabled ? (
-              <Volume2 className="w-4 h-4 text-teal-700 dark:text-teal-300 shrink-0" aria-hidden="true" />
+              <Volume2 className="w-4 h-4 text-[#0B4F4A] dark:text-teal-300 shrink-0" aria-hidden="true" />
             ) : (
               <VolumeX className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" aria-hidden="true" />
             )}
             <span className="text-left">Voice Alerts</span>
           </span>
           <span
-            className={`font-mono text-xs font-bold shrink-0 px-2 py-0.5 rounded-md ${
+            className={`font-mono text-[11px] font-bold shrink-0 px-2 py-0.5 rounded-md ${
               voiceAnnouncementsEnabled
-                ? 'bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300'
-                : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#0B4F4A]/10 dark:bg-teal-950/70 text-[#0B4F4A] dark:text-teal-300'
+                : 'bg-stone-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
             }`}
           >
             {voiceAnnouncementsEnabled ? 'ON' : 'OFF'}
@@ -367,13 +345,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onCloseMobile();
             onOpenEmergencyModal();
           }}
-          className="w-full min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-700 text-white text-xs font-bold hover:bg-red-800 transition-colors text-center shadow-xs"
+          className="w-full min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-red-600/10 dark:bg-red-950/60 border border-red-300 dark:border-red-700 text-red-800 dark:text-red-200 text-xs font-bold hover:bg-red-700 hover:text-white dark:hover:bg-red-700 transition-colors text-center"
         >
           <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Emergency Assistance (SOS)</span>
         </button>
 
-        <footer className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
+        <footer className="pt-2.5 border-t border-stone-200/80 dark:border-slate-800 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               {userAccount?.photoURL && !avatarError ? (
@@ -382,12 +360,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   alt={`${displayName} profile avatar`}
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarError(true)}
-                  className="w-9 h-9 rounded-xl object-cover shrink-0 bg-slate-200 border border-slate-200 dark:border-slate-700"
+                  className="w-9 h-9 rounded-xl object-cover shrink-0 bg-stone-200 border border-stone-200 dark:border-slate-700"
                 />
               ) : (
                 <div
                   aria-hidden="true"
-                  className="w-9 h-9 rounded-xl bg-[#0F2942] text-white flex items-center justify-center font-display text-xs font-bold shrink-0"
+                  className="w-9 h-9 rounded-xl bg-[#0B4F4A] text-white flex items-center justify-center font-display text-xs font-bold shrink-0"
                 >
                   {initials}
                 </div>
@@ -396,7 +374,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                   {displayName}
                 </div>
-                <div className="text-xs text-slate-600 dark:text-slate-300 nia-muted truncate">
+                <div className="text-xs text-slate-500 dark:text-slate-400 nia-muted truncate">
                   {userAccount
                     ? `${ROLE_LABELS[userAccount.role]} · ${userAccount.neighborhood}`
                     : 'Nairobi'}
@@ -410,21 +388,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onCloseMobile();
                 onSignOut();
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 shrink-0 whitespace-nowrap transition-colors"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-100 shrink-0 transition-colors"
               aria-label="Sign out of Nia"
+              title="Sign out"
             >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Sign Out</span>
+              <LogOut className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
           {userAccount?.role === 'driver' && (
-            <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 nia-muted">
+            <div className="pt-1.5 border-t border-stone-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 nia-muted">
               Driver Status:{' '}
               <span
                 className={
                   driverVerified
-                    ? 'text-teal-800 dark:text-teal-300 font-semibold'
+                    ? 'text-[#0B4F4A] dark:text-teal-300 font-semibold'
                     : 'text-amber-800 dark:text-amber-300 font-semibold'
                 }
               >

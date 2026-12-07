@@ -98,15 +98,15 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
     <div className="space-y-6">
       <section
         aria-labelledby="hospital-portal-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface"
       >
-        <div className="flex items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#0B4F4A] dark:text-teal-300">
           <Stethoscope className="w-4 h-4" aria-hidden="true" />
           <span>Hospital & Physiotherapy Clinic Referral Link</span>
         </div>
         <h1
           id="hospital-portal-heading"
-          className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight mt-1"
+          className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1"
         >
           Patient Physio & Appointment Ride Referrals
         </h1>
@@ -124,7 +124,7 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
           className="bg-teal-50 dark:bg-teal-950/60 border border-teal-300 dark:border-teal-700 rounded-xl p-4 text-xs font-semibold text-teal-950 dark:text-teal-100 flex items-center gap-2"
         >
           <CheckCircle2
-            className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0"
+            className="w-4 h-4 text-[#0B4F4A] dark:text-teal-400 shrink-0"
             aria-hidden="true"
           />
           <span>{createdBanner}</span>
@@ -134,7 +134,7 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <section
           aria-labelledby="hospital-form-heading"
-          className="lg:col-span-6 nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+          className="lg:col-span-6 nia-card rounded-3xl p-6 sm:p-7 nia-surface"
         >
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <h2
@@ -265,8 +265,8 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
                     onClick={() => toggleDay(d)}
                     className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                       active
-                        ? 'bg-[#0F2942] dark:bg-teal-700 text-white border-[#0F2942] dark:border-teal-500 shadow-xs'
-                        : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700'
+                        ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white border-[#0B4F4A] dark:border-teal-500 shadow-xs'
+                        : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:bg-[#FAF9F6] dark:hover:bg-slate-700'
                     }`}
                   >
                     {d}
@@ -325,7 +325,7 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
 
           <button
             type="submit"
-            className="w-full min-h-[48px] py-2.5 px-4 rounded-xl bg-[#C2410C] text-white text-sm font-semibold hover:bg-[#9A3412] shadow-xs transition-colors flex items-center justify-center gap-2"
+            className="w-full min-h-[48px] py-2.5 px-4 rounded-xl bg-[#C84B14] text-white text-sm font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors flex items-center justify-center gap-2"
           >
             <CalendarCheck className="w-4 h-4" aria-hidden="true" />
             <span>Send Referral & Schedule Recurring Rides</span>
@@ -335,7 +335,7 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
 
         <aside
           aria-labelledby="active-referrals-heading"
-          className="lg:col-span-6 nia-card rounded-2xl p-6 sm:p-7 space-y-4 nia-surface"
+          className="lg:col-span-6 nia-card rounded-3xl p-6 sm:p-7 space-y-4 nia-surface"
         >
           <h2
             id="active-referrals-heading"
@@ -349,7 +349,7 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
               <article
                 key={ref.id}
                 aria-labelledby={`referral-patient-${ref.id}`}
-                className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-2"
+                className="p-4 rounded-2xl border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/50 space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -359,7 +359,7 @@ export const HospitalReferralView: React.FC<HospitalReferralViewProps> = ({
                     >
                       {ref.patientName}
                     </h3>
-                    <div className="text-xs text-teal-800 dark:text-teal-300 font-semibold">
+                    <div className="text-xs text-[#0B4F4A] dark:text-teal-300 font-semibold">
                       {ref.mobilityCategory}
                     </div>
                   </div>

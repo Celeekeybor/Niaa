@@ -3,19 +3,19 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --nia-bg: #f4f6f8;
+    --nia-bg: #f6f5f0;
     --nia-surface: #ffffff;
-    --nia-surface-alt: #f8fafc;
-    --nia-border: rgba(203, 213, 225, 0.85);
-    --nia-border-strong: #64748b;
-    --nia-text: #0f172a;
-    --nia-text-muted: #475569;
-    --nia-navy: #0f2942;
-    --nia-teal: #0f766e;
-    --nia-orange: #c2410c;
+    --nia-surface-alt: #f9f8f4;
+    --nia-border: rgba(24, 34, 42, 0.09);
+    --nia-border-strong: #52606d;
+    --nia-text: #111827;
+    --nia-text-muted: #525d68;
+    --nia-navy: #0b4f4a;
+    --nia-teal: #0b4f4a;
+    --nia-orange: #c84b14;
     --nia-danger: #b91c1c;
   }
 
@@ -33,12 +33,12 @@
   }
 
   html.dark {
-    --nia-bg: #08101c;
-    --nia-surface: #0f1b2d;
-    --nia-surface-alt: #16243a;
-    --nia-border: rgba(51, 65, 85, 0.85);
+    --nia-bg: #0b1117;
+    --nia-surface: #121b24;
+    --nia-surface-alt: #18232e;
+    --nia-border: rgba(148, 163, 184, 0.14);
     --nia-border-strong: #64748b;
-    --nia-text: #e2e8f0;
+    --nia-text: #eef2f6;
     --nia-text-muted: #cbd5e1;
   }
 
@@ -49,7 +49,7 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   .font-mono {
@@ -73,7 +73,7 @@
 
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: #0f766e;
+    accent-color: #0b4f4a;
   }
 
   input:not([type="checkbox"]):not([type="radio"]):focus,
@@ -81,15 +81,15 @@
   textarea:focus {
     outline: 2px solid transparent;
     outline-offset: 2px;
-    border-color: #0f766e;
-    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25);
+    border-color: #0b4f4a;
+    box-shadow: 0 0 0 3px rgba(11, 79, 74, 0.18);
   }
 
   html.dark input:not([type="checkbox"]):not([type="radio"]):focus,
   html.dark select:focus,
   html.dark textarea:focus {
     border-color: #2dd4bf;
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.28);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.24);
   }
 
   /* WCAG 2.2 AA+ visible keyboard focus indicators */
@@ -97,7 +97,7 @@
   input:not([type="checkbox"]):not([type="radio"]):focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid #c2410c;
+    outline: 3px solid #c84b14;
     outline-offset: 2px;
   }
 
@@ -116,13 +116,13 @@
   left: -9999px;
   top: 0;
   z-index: 100;
-  background-color: #0f2942;
+  background-color: #0b4f4a;
   color: #ffffff;
   padding: 0.75rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 700;
-  border-radius: 0 0 0.5rem 0;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  border-radius: 0 0 0.75rem 0;
+  box-shadow: 0 6px 18px rgba(11, 79, 74, 0.28);
 }
 
 .skip-link:focus {
@@ -135,14 +135,14 @@
 .nia-card {
   background-color: var(--nia-surface);
   border: 1px solid var(--nia-border);
-  box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04),
-    0 6px 18px -6px rgba(15, 41, 66, 0.05);
+  box-shadow: 0 1px 2px rgba(16, 28, 26, 0.03),
+    0 12px 30px -12px rgba(16, 28, 26, 0.07);
 }
 
 html.dark .nia-card {
   background-color: var(--nia-surface);
   border: 1px solid var(--nia-border);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .nia-surface-alt {

@@ -53,6 +53,7 @@ import { SharedTripPublicView } from './components/SharedTripPublicView';
 import { VoiceGuideBar } from './components/VoiceGuideBar';
 import { MicPermissionExplainModal } from './components/VoiceCommandModals';
 import { AuthGate } from './components/AuthGate';
+import { NiaLogo } from './components/NiaLogo';
 import { auth, googleProvider } from './firebase';
 import {
   AccountRegistrationInput,
@@ -647,8 +648,9 @@ export default function App() {
     }
   };
 
-  // Demo flow guide state
-  const [showDemoBanner, setShowDemoBanner] = useState(true);
+  // Demo flow guide state (opt-in so workspace opens clean)
+  const [showDemoBanner, setShowDemoBanner] = useState(false);
+  const [showVoiceBar, setShowVoiceBar] = useState(false);
   const [demoStep, setDemoStep] = useState(1);
 
   // Core shared application state
@@ -1540,7 +1542,7 @@ export default function App() {
         return 'Sign-in window was closed before completing Google authentication. Click the button again to continue.';
       }
       if (code === 'auth/popup-blocked') {
-        return 'Your browser blocked the Google sign-in popup. Allow popups for this site or open Nia in a new full browser tab and try again.';
+        return 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.';
       }
       if (code === 'auth/cancelled-popup-request') {
         return 'Another sign-in popup is already open. Complete or close it first.';
@@ -1554,7 +1556,7 @@ export default function App() {
         return 'Google sign-in is not currently enabled for this Firebase project. Enable Google in Firebase Console → Authentication → Sign-in method.';
       }
       if (code === 'auth/internal-error' || code === 'auth/web-storage-unsupported') {
-        return 'Browser cookie or embedded frame restrictions blocked Google Sign-In. Allow third-party cookies or open this app directly in a full browser tab.';
+        return 'Browser cookie or popup settings prevented Google Sign-In. Please allow cookies/popups for this site and try again.';
       }
       if (code === 'auth/account-exists-with-different-credential') {
         return 'An account already exists with this email using a different sign-in provider.';
@@ -2220,18 +2222,16 @@ export default function App() {
     return (
       <main
         aria-label="Loading Nia account session"
-        className="min-h-screen bg-[#f4f6f8] dark:bg-[#08101c] flex items-center justify-center p-6"
+        className="min-h-screen bg-[#F6F5F0] dark:bg-[#0B1117] flex items-center justify-center p-6"
       >
         <div
           role="status"
           aria-live="polite"
-          className="max-w-sm w-full nia-card rounded-2xl p-6 space-y-3 nia-surface"
+          className="max-w-sm w-full nia-card rounded-3xl p-7 space-y-4 nia-surface"
         >
-          <div className="font-display text-xl font-bold text-[#0F2942] dark:text-white">
-            Nia
-          </div>
-          <div className="h-3 w-48 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
-          <div className="h-3 w-36 bg-slate-100 dark:bg-slate-800 rounded animate-pulse" />
+          <NiaLogo size="md" />
+          <div className="h-3 w-48 bg-stone-200 dark:bg-slate-700 rounded animate-pulse" />
+          <div className="h-3 w-36 bg-stone-100 dark:bg-slate-800 rounded animate-pulse" />
           <p className="text-xs text-slate-600 dark:text-slate-300 pt-1">
             Checking account session...
           </p>
@@ -2256,8 +2256,17 @@ export default function App() {
     );
   }
 
+  const voiceBarActive = Boolean(
+    a11ySettings.voiceGuideEnabled ||
+      voiceSessionState !== 'idle' ||
+      voiceCommandStatus ||
+      ambiguousChoice ||
+      hasPendingVoiceCommand
+  );
+  const voiceBarVisible = showVoiceBar || voiceBarActive;
+
   return (
-    <div className="min-h-screen flex bg-[#f4f6f8] dark:bg-[#08101c] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex bg-[#F6F5F0] dark:bg-[#0B1117] text-slate-900 dark:text-slate-100">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -2296,17 +2305,20 @@ export default function App() {
           onOpenAccessibilitySettings={() => navigateToView('accessibility')}
           onQuickBook={() => navigateToView('book')}
           onOpenMobileMenu={handleOpenMobileMenu}
+          voiceBarVisible={voiceBarVisible}
+          voiceActive={voiceBarActive}
+          onToggleVoiceBar={() => setShowVoiceBar((v) => !v)}
         />
 
         {liveAnnouncement && (
           <aside
             aria-label="Visual status notification"
-            className="mx-4 sm:mx-6 lg:mx-8 mt-4 bg-[#0F2942] text-white border border-teal-400/40 shadow-sm rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs"
+            className="mx-4 sm:mx-6 lg:mx-8 mt-4 bg-[#0B4F4A] text-white border border-teal-400/30 shadow-sm rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Ear className="w-4 h-4 text-teal-300 shrink-0" aria-hidden="true" />
+              <Ear className="w-4 h-4 text-teal-200 shrink-0" aria-hidden="true" />
               <span className="break-words">
-                <strong className="text-teal-200">
+                <strong className="text-teal-100">
                   {a11ySettings.visualCaptionsAndTextPref
                     ? 'Live Visual Caption (Text-Only Mode): '
                     : 'Visual Status Update: '}
@@ -2318,7 +2330,7 @@ export default function App() {
               type="button"
               onClick={() => setLiveAnnouncement('')}
               aria-label="Dismiss visual status notification"
-              className="min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center rounded-md text-slate-200 hover:bg-slate-800"
+              className="min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center rounded-xl text-teal-100 hover:bg-black/20"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -2331,30 +2343,32 @@ export default function App() {
           tabIndex={-1}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto focus:outline-3 focus:outline-[#c2410c] focus:outline-offset-2 dark:focus:outline-[#fb923c]"
         >
-          <VoiceGuideBar
-            voiceGuideEnabled={a11ySettings.voiceGuideEnabled}
-            onToggleVoiceGuide={handleToggleVoiceGuide}
-            prompt={voiceGuidePrompt}
-            onRepeatInstruction={handleRepeatVoiceGuide}
-            onStopSpeaking={handleStopVoiceGuide}
-            voiceSessionState={voiceSessionState}
-            voiceCommandStatus={voiceCommandStatus}
-            lastTranscript={lastTranscript}
-            dictationTargetLabel={dictationTarget?.label ?? null}
-            ambiguousChoice={ambiguousChoice}
-            onRequestEnableVoiceCommands={handleRequestEnableVoiceCommands}
-            onStopListening={() =>
-              stopVoiceCommandSession('Stopped microphone listening.', 'idle')
-            }
-            hasPendingCommand={hasPendingVoiceCommand}
-            onCancelCommand={handleCancelPendingCommand}
-            onSelectCommandAlternative={(cmd) =>
-              handleExecuteVoiceCommand(cmd)
-            }
-            onDismissAmbiguous={handleCancelPendingCommand}
-            onShowHelpInstruction={handleShowVoiceGuideHelp}
-            reducedMotion={a11ySettings.reducedMotion}
-          />
+          {voiceBarVisible && (
+            <VoiceGuideBar
+              voiceGuideEnabled={a11ySettings.voiceGuideEnabled}
+              onToggleVoiceGuide={handleToggleVoiceGuide}
+              prompt={voiceGuidePrompt}
+              onRepeatInstruction={handleRepeatVoiceGuide}
+              onStopSpeaking={handleStopVoiceGuide}
+              voiceSessionState={voiceSessionState}
+              voiceCommandStatus={voiceCommandStatus}
+              lastTranscript={lastTranscript}
+              dictationTargetLabel={dictationTarget?.label ?? null}
+              ambiguousChoice={ambiguousChoice}
+              onRequestEnableVoiceCommands={handleRequestEnableVoiceCommands}
+              onStopListening={() =>
+                stopVoiceCommandSession('Stopped microphone listening.', 'idle')
+              }
+              hasPendingCommand={hasPendingVoiceCommand}
+              onCancelCommand={handleCancelPendingCommand}
+              onSelectCommandAlternative={(cmd) =>
+                handleExecuteVoiceCommand(cmd)
+              }
+              onDismissAmbiguous={handleCancelPendingCommand}
+              onShowHelpInstruction={handleShowVoiceGuideHelp}
+              reducedMotion={a11ySettings.reducedMotion}
+            />
+          )}
 
           {activeView === 'overview' && (
             <OverviewView
@@ -2480,17 +2494,16 @@ export default function App() {
           )}
         </main>
 
-        <footer className="border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-4 sm:px-8 py-4 text-xs text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 nia-surface">
+        <footer className="border-t border-stone-200/80 dark:border-slate-800 bg-[#F6F5F0] dark:bg-[#0B1117] px-4 sm:px-8 py-4 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            Nia · Accessible Mobility & Places in Nairobi · Grounded in KNBS
-            2019 Census & Persons with Disabilities Act 2025
+            Nia · Accessible Mobility &amp; Places in Nairobi · KNBS 2019 &amp; PWD Act 2025
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <nav aria-label="Footer shortcuts" className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => navigateToView('accessibility')}
-                className="min-h-[44px] px-2 text-[#0F2942] dark:text-teal-300 font-semibold hover:underline"
+                className="min-h-[44px] px-2 text-[#0B4F4A] dark:text-teal-300 font-semibold hover:underline"
               >
                 Accessibility Settings
               </button>
@@ -2498,16 +2511,12 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleDemoStep(1)}
-                  className="min-h-[44px] px-2 text-teal-800 dark:text-teal-300 font-semibold hover:underline"
+                  className="min-h-[44px] px-2 text-[#C84B14] dark:text-orange-300 font-semibold hover:underline"
                 >
-                  Reopen 3-Minute Demo Flow
+                  Open Guided Demo
                 </button>
               )}
             </nav>
-            <span>
-              Facility details are community reported and verified by Nia
-              partners.
-            </span>
           </div>
         </footer>
       </div>

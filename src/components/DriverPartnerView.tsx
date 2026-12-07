@@ -135,9 +135,9 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
       {/* Driver Profile, Verification & Training Status */}
       <section
         aria-labelledby="driver-portal-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stone-200/80 dark:border-slate-800">
           <div className="flex items-center gap-4">
             <img
               src={ASSETS.driverDavid}
@@ -198,7 +198,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                 tabRefs.current[next]?.focus();
               }
             }}
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl self-start"
+            className="flex flex-wrap items-center gap-1 p-1 bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-xl self-start"
           >
             {(
               [
@@ -221,7 +221,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                 onClick={() => setSubTab(tab.id)}
                 className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all ${
                   subTab === tab.id
-                    ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                    ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                     : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
@@ -241,7 +241,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
             <button
               type="button"
               onClick={() => setSubTab('training')}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] shadow-xs transition-colors shrink-0"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors shrink-0"
             >
               Finish Verification Quiz
             </button>
@@ -276,7 +276,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
               </div>
 
               {pendingRides.length === 0 ? (
-                <div className="nia-card rounded-2xl p-6 text-sm text-slate-600 dark:text-slate-300 nia-surface">
+                <div className="nia-card rounded-3xl p-6 text-sm text-slate-600 dark:text-slate-300 nia-surface">
                   No unassigned requests right now. Book a new ride in Book &
                   Profiles or manage your active trips on the right.
                 </div>
@@ -285,7 +285,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                   <article
                     key={ride.id}
                     aria-labelledby={`incoming-ride-${ride.id}`}
-                    className="nia-card rounded-2xl p-6 space-y-4 nia-surface"
+                    className="nia-card rounded-3xl p-6 space-y-4 nia-surface"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -335,11 +335,11 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                       </div>
                     )}
 
-                    <div className="p-4 rounded-xl bg-[#0F2942] text-white space-y-2 text-xs">
-                      <div className="font-semibold text-teal-300">
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-[#083D39] to-[#0B4F4A] text-white space-y-2 text-xs">
+                      <div className="font-semibold text-teal-200">
                         Attached Mobility Profile Requirements
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-100">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-teal-50">
                         <div>
                           · Aid:{' '}
                           {getWheelchairLabel(ride.needsSnapshot.wheelchairType)}
@@ -370,7 +370,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                             : 'No'}
                         </div>
                       </div>
-                      <div className="pt-2 border-t border-slate-700 text-slate-200">
+                      <div className="pt-2 border-t border-white/15 text-teal-50/90">
                         Note: {ride.needsSnapshot.notes}
                       </div>
                     </div>
@@ -402,7 +402,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                       onClick={() => onAcceptRideAsDriver(ride.id)}
                       className={`w-full min-h-[48px] py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 ${
                         driverVerified
-                          ? 'bg-[#C2410C] text-white hover:bg-[#9A3412] shadow-xs'
+                          ? 'bg-[#C84B14] text-white hover:bg-[#A53B0C] shadow-xs'
                           : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-not-allowed'
                       }`}
                     >
@@ -436,7 +436,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
               </div>
 
               {activeDriverRides.length === 0 ? (
-                <div className="nia-card rounded-2xl p-6 text-sm text-slate-600 dark:text-slate-300 nia-surface">
+                <div className="nia-card rounded-3xl p-6 text-sm text-slate-600 dark:text-slate-300 nia-surface">
                   Accept a pending request on the left to manage kerb arrival,
                   ramp deployment, written rider messages, and caregiver alerts.
                 </div>
@@ -448,7 +448,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                     <article
                       key={ride.id}
                       aria-labelledby={`active-ride-${ride.id}`}
-                      className="nia-card rounded-2xl p-6 space-y-4 nia-surface"
+                      className="nia-card rounded-3xl p-6 space-y-4 nia-surface"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
@@ -580,7 +580,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                           />
                           <button
                             type="submit"
-                            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-teal-600 shadow-xs transition-colors inline-flex items-center justify-center gap-1"
+                            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 shadow-xs transition-colors inline-flex items-center justify-center gap-1"
                           >
                             <Send className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Send</span>
@@ -594,7 +594,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                           onClick={() =>
                             onAdvanceRideStatus(ride.id, milestone.next)
                           }
-                          className="w-full min-h-[48px] py-2.5 px-4 rounded-xl bg-[#C2410C] text-white text-sm font-semibold hover:bg-[#9A3412] shadow-xs transition-colors"
+                          className="w-full min-h-[48px] py-2.5 px-4 rounded-xl bg-[#C84B14] text-white text-sm font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors"
                         >
                           {milestone.label}
                         </button>
@@ -626,7 +626,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
               <article
                 key={partner.id}
                 aria-labelledby={`partner-card-${partner.id}`}
-                className="nia-card rounded-2xl p-5 sm:p-6 space-y-2 nia-surface"
+                className="nia-card rounded-3xl p-5 sm:p-6 space-y-2 nia-surface"
               >
                 <div className="flex items-center justify-between">
                   <h2
@@ -646,7 +646,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                 <div className="text-xs text-slate-700 dark:text-slate-200 pt-1">
                   {partner.fleetSummary}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                <div className="pt-2 border-t border-stone-200 dark:border-slate-800 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
                   {partner.verifiedVehicles} vehicles · {partner.verifiedDrivers}{' '}
                   verified drivers · {partner.completedRides} trips
                 </div>
@@ -656,7 +656,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
 
           <section
             aria-labelledby="partner-dispatch-heading"
-            className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+            className="nia-card rounded-3xl p-6 sm:p-7 nia-surface"
           >
             <h2
               id="partner-dispatch-heading"
@@ -732,7 +732,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onAcceptRideAsDriver(ride.id)}
-                            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] shadow-xs transition-colors"
+                            className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors"
                           >
                             Confirm David & KDM 482Q
                           </button>
@@ -761,7 +761,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
         >
           <section
             aria-labelledby="driver-course-heading"
-            className="lg:col-span-6 nia-card rounded-2xl p-6 sm:p-7 space-y-4 nia-surface"
+            className="lg:col-span-6 nia-card rounded-3xl p-6 sm:p-7 space-y-4 nia-surface"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
@@ -838,7 +838,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
 
           <section
             aria-labelledby="driver-quiz-heading"
-            className="lg:col-span-6 nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+            className="lg:col-span-6 nia-card rounded-3xl p-6 sm:p-7 nia-surface"
           >
           <form
             onSubmit={handleSubmitQuiz}
@@ -889,8 +889,8 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
                           htmlFor={inputId}
                           className={`flex items-start gap-2.5 p-3 min-h-[44px] rounded-xl border text-xs cursor-pointer transition-colors ${
                             chosen
-                              ? 'border-[#0F2942] dark:border-teal-400 bg-teal-50/70 dark:bg-teal-950/50 text-slate-950 dark:text-white'
-                              : 'border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
+                              ? 'border-[#0B4F4A] dark:border-teal-400 bg-[#0B4F4A]/[0.07] dark:bg-teal-950/50 text-slate-950 dark:text-white'
+                              : 'border-stone-300 dark:border-slate-600 hover:bg-[#FAF9F6] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200'
                           }`}
                         >
                           <input
@@ -933,7 +933,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
             <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="submit"
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] shadow-xs transition-colors inline-flex items-center gap-2"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors inline-flex items-center gap-2"
               >
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>Submit Quiz & Verify Driver</span>
@@ -1004,7 +1004,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
               in Nia chat.
             </div>
 
-            <div className="p-5 rounded-xl bg-[#0F2942] text-white space-y-3">
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-[#083D39] to-[#0B4F4A] text-white space-y-3">
               <div className="text-xs font-semibold text-teal-200 uppercase tracking-wider">
                 Verified Nia Driver & Exterior Vehicle
               </div>
@@ -1039,7 +1039,7 @@ export const DriverPartnerView: React.FC<DriverPartnerViewProps> = ({
             <button
               type="button"
               onClick={() => setKerbGreetingRide(null)}
-              className="w-full min-h-[48px] rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-sm font-bold hover:bg-slate-800"
+              className="w-full min-h-[48px] rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-sm font-bold hover:bg-[#083D39]"
             >
               Close Greeting Card
             </button>

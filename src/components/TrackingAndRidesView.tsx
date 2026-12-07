@@ -432,7 +432,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
       {/* Header + Safety Basics Bar */}
       <section
         aria-labelledby="tracking-main-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div>
           <div className="text-xs font-mono text-slate-600 dark:text-slate-300 tabular-nums">
@@ -440,7 +440,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           </div>
           <h1
             id="tracking-main-heading"
-            className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight mt-0.5"
+            className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5"
           >
             Live Tracking, Written Alerts & My Rides
           </h1>
@@ -542,7 +542,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
       {/* Written Caption Banner (Always rendered visually for Deaf/HOH; live region handled in App.tsx to avoid NVDA duplicates) */}
       <div
         aria-label="Current written ride status caption"
-        className="bg-[#0F2942] text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-sm"
+        className="bg-gradient-to-r from-[#083D39] to-[#0B4F4A] text-white rounded-2xl p-4 sm:px-5 flex flex-wrap items-center justify-between gap-4 text-sm shadow-xs border border-emerald-900/30"
       >
         <div className="flex items-start gap-2.5">
           <Bell className="w-4 h-4 text-teal-300 shrink-0 mt-0.5" aria-hidden="true" />
@@ -614,7 +614,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           {/* Nairobi Corridor SVG Live Map */}
           <section
             aria-labelledby="tracking-live-map-heading"
-            className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+            className="nia-card rounded-3xl p-6 sm:p-7 nia-surface"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div>
@@ -725,7 +725,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                   strokeDashoffset={540 - (540 * progressPct) / 100}
                 />
 
-                <circle cx="70" cy="120" r="9" fill="#0F2942" />
+                <circle cx="70" cy="120" r="9" fill="#0B4F4A" />
                 <circle cx="70" cy="120" r="4" fill="#ffffff" />
                 <text
                   x="70"
@@ -760,7 +760,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                         width="28"
                         height="28"
                         rx="7"
-                        fill="#C2410C"
+                        fill="#C84B14"
                       />
                       <circle cx="0" cy="0" r="5" fill="#ffffff" />
                       <text
@@ -831,7 +831,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                           ];
                         onAdvanceRideStatus(activeRide.id, next);
                       }}
-                      className="min-h-[44px] px-4 py-2 rounded-lg bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] transition-colors"
                     >
                       Simulate Next Milestone →
                     </button>
@@ -877,7 +877,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           {/* Needs-Based Post-Ride Rating */}
           <section
             aria-labelledby="needs-rating-heading"
-            className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+            className="nia-card rounded-3xl p-6 sm:p-7 nia-surface"
           >
             <h2
               id="needs-rating-heading"
@@ -1059,7 +1059,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                   />
                   <button
                     type="submit"
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-teal-600 shrink-0 transition-colors"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 shrink-0 transition-colors"
                   >
                     Submit Needs Rating
                   </button>
@@ -1077,7 +1077,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           {/* Text-First Driver Communication (Deaf & Hard-of-Hearing Safe) */}
           <section
             aria-labelledby="ride-messages-heading"
-            className="nia-card rounded-2xl p-6 nia-surface space-y-4"
+            className="nia-card rounded-3xl p-6 nia-surface space-y-4"
           >
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
@@ -1199,7 +1199,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-teal-600 inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Send</span>
@@ -1210,7 +1210,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
 
           <section
             aria-labelledby="caregiver-alerts-heading"
-            className="nia-card rounded-2xl p-6 nia-surface"
+            className="nia-card rounded-3xl p-6 nia-surface"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
@@ -1306,7 +1306,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           {/* Drop-Off & Attached Needs Summary */}
           <section
             aria-labelledby="dropoff-needs-heading"
-            className="nia-card rounded-2xl p-6 nia-surface space-y-3"
+            className="nia-card rounded-3xl p-6 nia-surface space-y-3"
           >
             <h2
               id="dropoff-needs-heading"
@@ -1346,7 +1346,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
       {/* My Rides Ledger + Completed Trip Star Rating System */}
       <section
         aria-labelledby="my-rides-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface space-y-5"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface space-y-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div>
@@ -1441,8 +1441,8 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                         aria-label={`Inspect trip ${ride.id} for ${ride.riderName}`}
                         className={`min-h-[44px] px-2.5 py-1.5 rounded-lg border text-left transition-colors ${
                           isSelected
-                            ? 'bg-[#0F2942] dark:bg-teal-700 text-white border-[#0F2942]'
-                            : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-slate-300 dark:border-slate-600 hover:bg-slate-100'
+                            ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white border-[#0B4F4A]'
+                            : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-stone-300 dark:border-slate-600 hover:bg-stone-100'
                         }`}
                       >
                         {ride.id}
@@ -1709,7 +1709,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
               />
               <button
                 type="submit"
-                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors shrink-0"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] transition-colors shrink-0"
               >
                 {resolvedRatingRide.tripRating
                   ? 'Update Trip Rating'
@@ -1792,7 +1792,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 shrink-0"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] shrink-0"
             >
               <Copy className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{copiedLink ? 'Copied' : 'Copy Link'}</span>
@@ -1806,7 +1806,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
                 setShareModalOpen(false);
                 onPreviewSharedTrip(resolvedShareToken);
               }}
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412]"
+              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C]"
             >
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Open Public Tracking Page</span>
@@ -1869,7 +1869,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           </p>
 
           <dl className="space-y-3 text-base">
-            <div className="p-4 rounded-xl bg-[#0F2942] text-white">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#083D39] to-[#0B4F4A] text-white">
               <dt className="text-xs font-semibold text-teal-200 uppercase tracking-wider">
                 Expected Vehicle & Plate
               </dt>
@@ -1914,7 +1914,7 @@ export const TrackingAndRidesView: React.FC<TrackingAndRidesViewProps> = ({
           <button
             type="button"
             onClick={() => setKerbCardOpen(false)}
-            className="w-full min-h-[48px] rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-sm font-bold hover:bg-slate-800"
+            className="w-full min-h-[48px] rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-sm font-bold hover:bg-[#083D39]"
           >
             Done
           </button>

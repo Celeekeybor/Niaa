@@ -699,13 +699,13 @@ export const BookAndProfileView = forwardRef<
       {/* Top Role & Saved Mobility Profile Bar */}
       <section
         aria-labelledby="book-profiles-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stone-200/80 dark:border-slate-800">
           <div className="nia-reading-constrain">
             <h1
               id="book-profiles-heading"
-              className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight"
+              className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight"
             >
               Mobility Profile & Accessible Ride Booking
             </h1>
@@ -719,7 +719,7 @@ export const BookAndProfileView = forwardRef<
             <div
               role="group"
               aria-label="Booking perspective"
-              className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+              className="flex flex-wrap items-center gap-1 p-1 bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-xl"
             >
               <button
                 type="button"
@@ -727,7 +727,7 @@ export const BookAndProfileView = forwardRef<
                 onClick={() => setBookedByRole('Caregiver')}
                 className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all ${
                   bookedByRole === 'Caregiver'
-                    ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                    ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                     : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
@@ -739,7 +739,7 @@ export const BookAndProfileView = forwardRef<
                 onClick={() => setBookedByRole('Rider')}
                 className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-all ${
                   bookedByRole === 'Rider'
-                    ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                    ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                     : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
@@ -795,7 +795,7 @@ export const BookAndProfileView = forwardRef<
                   setEditingProfile(false);
                 }}
                 aria-expanded={creatingProfile}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-teal-600 shrink-0 transition-colors shadow-xs"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 shrink-0 transition-colors shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
@@ -818,10 +818,10 @@ export const BookAndProfileView = forwardRef<
                   type="button"
                   aria-pressed={selected}
                   onClick={() => handleSelectProfile(prof.id)}
-                  className={`p-3.5 min-h-[56px] rounded-xl border text-left transition-all ${
+                  className={`p-3.5 min-h-[56px] rounded-2xl border text-left transition-all ${
                     selected
-                      ? 'border-[#0F2942] dark:border-teal-400 bg-teal-50/90 dark:bg-teal-950/60 ring-2 ring-[#0F2942]/20 dark:ring-teal-400/30'
-                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 bg-white dark:bg-slate-900'
+                      ? 'border-[#0B4F4A] dark:border-teal-400 bg-[#0B4F4A]/[0.07] dark:bg-teal-950/60 ring-2 ring-[#0B4F4A]/15 dark:ring-teal-400/30 shadow-xs'
+                      : 'border-stone-200 dark:border-slate-700 hover:border-stone-300 hover:bg-[#FAF9F6] dark:hover:bg-slate-800 bg-white dark:bg-slate-900'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -831,10 +831,10 @@ export const BookAndProfileView = forwardRef<
                         alt=""
                         aria-hidden="true"
                         referrerPolicy="no-referrer"
-                        className="w-9 h-9 rounded-lg object-cover shrink-0 bg-slate-200"
+                        className="w-9 h-9 rounded-xl object-cover shrink-0 bg-stone-200"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-lg bg-[#0F2942] text-white flex items-center justify-center font-display font-bold text-xs shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#0B4F4A] text-white flex items-center justify-center font-display font-bold text-xs shrink-0">
                         {prof.name
                           .split(' ')
                           .map((n) => n[0])
@@ -1162,7 +1162,7 @@ export const BookAndProfileView = forwardRef<
             <div className="flex justify-end gap-2">
               <button
                 type="submit"
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] transition-colors shadow-xs"
               >
                 Save New Mobility Profile
               </button>
@@ -1468,10 +1468,10 @@ export const BookAndProfileView = forwardRef<
       {/* 7-Step Accessible Booking Progress Bar & Mode Switch */}
       <nav
         aria-label="7-step ride booking navigation"
-        className="nia-card rounded-2xl p-4 sm:p-5 nia-surface space-y-3"
+        className="nia-card rounded-3xl p-5 sm:p-6 nia-surface space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F2942] dark:text-teal-300">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0B4F4A] dark:text-teal-300">
             <ListChecks className="w-4 h-4" aria-hidden="true" />
             <span>
               Simple 7-Step Booking Flow{' '}
@@ -1482,7 +1482,7 @@ export const BookAndProfileView = forwardRef<
             type="button"
             aria-pressed={guidedMode}
             onClick={() => setGuidedMode((v) => !v)}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-stone-50 dark:hover:bg-slate-700 transition-colors"
           >
             {guidedMode
               ? 'Show All Steps on One Page'
@@ -1505,10 +1505,10 @@ export const BookAndProfileView = forwardRef<
                   aria-current={isCurrent ? 'step' : undefined}
                   className={`w-full min-h-[44px] p-2.5 rounded-xl border text-left text-xs transition-colors ${
                     isCurrent
-                      ? 'bg-[#0F2942] dark:bg-teal-700 border-[#0F2942] dark:border-teal-500 text-white font-semibold shadow-xs'
+                      ? 'bg-[#0B4F4A] dark:bg-teal-700 border-[#0B4F4A] dark:border-teal-500 text-white font-semibold shadow-xs'
                       : isCompleted
                       ? 'bg-teal-50/70 dark:bg-teal-950/50 border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 hover:bg-teal-100/70'
-                      : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'bg-[#FAF9F6] dark:bg-slate-800/60 border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <span className="font-mono text-xs block opacity-90">
@@ -1532,14 +1532,14 @@ export const BookAndProfileView = forwardRef<
           ref={stepContainerRef}
           tabIndex={-1}
           aria-live="off"
-          className="lg:col-span-12 focus:outline-3 focus:outline-[#c2410c] focus:outline-offset-4 dark:focus:outline-[#fb923c] rounded-2xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          className="lg:col-span-12 focus:outline-3 focus:outline-[#c2410c] focus:outline-offset-4 dark:focus:outline-[#fb923c] rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
         >
         {(!guidedMode || activeStep <= 5) && (
         <section
           aria-labelledby="booking-steps-heading"
           className={`${
             guidedMode && activeStep !== 4 ? 'lg:col-span-12' : 'lg:col-span-7'
-          } nia-card rounded-2xl p-6 sm:p-7 space-y-6 nia-surface`}
+          } nia-card rounded-3xl p-6 sm:p-7 space-y-6 nia-surface`}
         >
           <div>
             <h2
@@ -1713,7 +1713,7 @@ export const BookAndProfileView = forwardRef<
               <legend className="text-xs font-bold text-slate-900 dark:text-white">
                 Step 3 · Immediate or Scheduled Ride
               </legend>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-xl">
                 {[
                   { id: 'on_demand', label: 'On-Demand Now' },
                   { id: 'one_off', label: 'Scheduled One-Off' },
@@ -1726,7 +1726,7 @@ export const BookAndProfileView = forwardRef<
                     onClick={() => setScheduleType(opt.id as ScheduleType)}
                     className={`py-2.5 px-3 min-h-[44px] rounded-lg text-xs font-semibold transition-all ${
                       scheduleType === opt.id
-                        ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                        ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                         : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                     }`}
                   >
@@ -1832,10 +1832,10 @@ export const BookAndProfileView = forwardRef<
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setSelectedPartnerId(partner.id)}
-                      className={`w-full min-h-[56px] p-4 rounded-xl border text-left transition-colors ${
+                      className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors ${
                         isSelected
-                          ? 'border-[#0F2942] dark:border-teal-400 bg-teal-50/75 dark:bg-teal-950/60 ring-2 ring-[#0F2942]/15 dark:ring-teal-400/25'
-                          : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900'
+                          ? 'border-[#0B4F4A] dark:border-teal-400 bg-[#0B4F4A]/[0.06] dark:bg-teal-950/60 ring-2 ring-[#0B4F4A]/15 dark:ring-teal-400/25'
+                          : 'border-stone-200 dark:border-slate-700 hover:border-stone-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1882,11 +1882,11 @@ export const BookAndProfileView = forwardRef<
           {(!guidedMode || activeStep === 4) && (
           <section
             aria-labelledby="booking-attached-heading"
-            className="bg-[#0F2942] text-white rounded-2xl p-6 sm:p-7 space-y-4 shadow-sm border border-slate-800"
+            className="bg-gradient-to-br from-[#083D39] via-[#0B4F4A] to-[#115E59] text-white rounded-3xl p-6 sm:p-7 space-y-4 shadow-[0_18px_40px_-14px_rgba(11,79,74,0.35)] border border-emerald-900/40"
           >
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-700">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
               <div>
-                <div className="text-xs text-teal-300 font-semibold">
+                <div className="text-xs text-teal-200 font-semibold">
                   Step 4 · Attached to Ride Request
                 </div>
                 <h2
@@ -1897,13 +1897,13 @@ export const BookAndProfileView = forwardRef<
                 </h2>
               </div>
               <ShieldCheck
-                className="w-5 h-5 text-teal-300 shrink-0"
+                className="w-5 h-5 text-teal-200 shrink-0"
                 aria-hidden="true"
               />
             </div>
 
             {activeProfile.communicationMode === 'text_only_no_calls' && (
-              <div className="p-3 rounded-lg bg-amber-500/20 border border-amber-300/60 flex items-start gap-2.5 text-amber-100 text-xs">
+              <div className="p-3 rounded-xl bg-amber-500/20 border border-amber-300/60 flex items-start gap-2.5 text-amber-100 text-xs">
                 <AlertCircle
                   className="w-4 h-4 shrink-0 mt-0.5"
                   aria-hidden="true"
@@ -1920,43 +1920,43 @@ export const BookAndProfileView = forwardRef<
 
             <dl className="space-y-2.5 text-sm">
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Support Profile</dt>
+                <dt className="text-teal-100/80">Support Profile</dt>
                 <dd className="font-medium text-right">
                   {getCategoryLabel(activeProfile.category)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Mobility Aid</dt>
+                <dt className="text-teal-100/80">Mobility Aid</dt>
                 <dd className="font-medium text-right">
                   {getWheelchairLabel(activeProfile.wheelchairType)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Vehicle Access</dt>
+                <dt className="text-teal-100/80">Vehicle Access</dt>
                 <dd className="font-medium text-right">
                   {getRampLabel(activeProfile.rampOrLift)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Transfer Help</dt>
+                <dt className="text-teal-100/80">Transfer Help</dt>
                 <dd className="font-medium text-right">
                   {getTransferLabel(activeProfile.transferHelp)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">4-Point Straps</dt>
+                <dt className="text-teal-100/80">4-Point Straps</dt>
                 <dd className="font-medium text-right">
                   {activeProfile.securingStraps ? 'Required' : 'Not required'}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Extra Boarding Buffer</dt>
+                <dt className="text-teal-100/80">Extra Boarding Buffer</dt>
                 <dd className="font-mono font-medium tabular-nums text-right">
                   +{activeProfile.extraBoardingMinutes} mins
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Escort / Service Animal</dt>
+                <dt className="text-teal-100/80">Escort / Service Animal</dt>
                 <dd className="font-medium text-right">
                   {activeProfile.escortCount} escort ·{' '}
                   {activeProfile.serviceAnimal
@@ -1965,14 +1965,14 @@ export const BookAndProfileView = forwardRef<
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Communication</dt>
+                <dt className="text-teal-100/80">Communication</dt>
                 <dd className="font-medium text-right text-teal-200">
                   {getCommunicationLabel(activeProfile.communicationMode)}
                 </dd>
               </div>
             </dl>
 
-            <div className="pt-3 border-t border-slate-700 text-xs text-slate-200 leading-relaxed">
+            <div className="pt-3 border-t border-white/15 text-xs text-teal-50/90 leading-relaxed">
               {activeProfile.notes}
             </div>
           </section>
@@ -1982,7 +1982,7 @@ export const BookAndProfileView = forwardRef<
           {(!guidedMode || activeStep >= 6) && (
           <section
             aria-labelledby="booking-fare-heading"
-            className="nia-card rounded-2xl p-6 sm:p-7 space-y-4 nia-surface"
+            className="nia-card rounded-3xl p-6 sm:p-7 space-y-4 nia-surface"
           >
             <div className="flex items-center justify-between">
               <h2
@@ -2054,7 +2054,7 @@ export const BookAndProfileView = forwardRef<
                 <div
                   role="group"
                   aria-label="Choose payment method"
-                  className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  className="flex flex-wrap items-center gap-1 p-1 bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-xl"
                 >
                   <button
                     type="button"
@@ -2065,7 +2065,7 @@ export const BookAndProfileView = forwardRef<
                     }}
                     className={`px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold transition-colors ${
                       paymentMethod === 'mpesa'
-                        ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                        ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                         : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                     }`}
                   >
@@ -2080,7 +2080,7 @@ export const BookAndProfileView = forwardRef<
                     }}
                     className={`px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold transition-colors ${
                       paymentMethod === 'corporate_invoice'
-                        ? 'bg-[#0F2942] dark:bg-teal-700 text-white shadow-xs'
+                        ? 'bg-[#0B4F4A] dark:bg-teal-700 text-white shadow-xs'
                         : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                     }`}
                   >
@@ -2221,7 +2221,7 @@ export const BookAndProfileView = forwardRef<
               </div>
               <button
                 type="submit"
-                className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#C2410C] text-white text-sm font-semibold hover:bg-[#9A3412] transition-colors flex items-center justify-center gap-2 shadow-xs"
+                className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#C84B14] text-white text-sm font-semibold hover:bg-[#A53B0C] transition-colors flex items-center justify-center gap-2 shadow-xs"
               >
                 {scheduleType === 'recurring' ? (
                   <Calendar className="w-4 h-4" aria-hidden="true" />
@@ -2280,12 +2280,12 @@ export const BookAndProfileView = forwardRef<
         </div>
 
         {guidedMode && (
-          <div className="lg:col-span-12 nia-card rounded-2xl p-4 sm:p-5 nia-surface flex flex-wrap items-center justify-between gap-3">
+          <div className="lg:col-span-12 nia-card rounded-3xl p-4 sm:p-5 nia-surface flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               disabled={activeStep === 1}
               onClick={() => handleGoToStep(activeStep - 1)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-stone-50 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Previous Step</span>
@@ -2297,7 +2297,7 @@ export const BookAndProfileView = forwardRef<
               type="button"
               disabled={activeStep === 7}
               onClick={() => handleGoToStep(activeStep + 1)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-900 dark:hover:bg-teal-600 disabled:opacity-40 transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 disabled:opacity-40 transition-colors"
             >
               <span>Next Step</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

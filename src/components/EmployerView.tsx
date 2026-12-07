@@ -193,16 +193,16 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
       {/* Header & CSV Export */}
       <section
         aria-labelledby="employer-portal-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        className="nia-card rounded-3xl p-6 sm:p-8 nia-surface flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div className="nia-reading-constrain">
-          <div className="flex items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0B4F4A] dark:text-teal-300">
             <Building2 className="w-4 h-4" aria-hidden="true" />
             <span>East African Logistics Ltd · Upper Hill HQ (140 Staff)</span>
           </div>
           <h1
             id="employer-portal-heading"
-            className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight mt-1"
+            className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1"
           >
             Employer Quota & Commute Pass Portal
           </h1>
@@ -223,7 +223,7 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
               setShowAddForm((v) => !v);
               setFormError(null);
             }}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Add Employee Pass</span>
@@ -232,7 +232,7 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] shadow-xs transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Export Quota Report (CSV)</span>
@@ -259,8 +259,8 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
         aria-label="Employer compliance and commute metrics"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        <div className="nia-card rounded-2xl p-5 sm:p-6 nia-surface">
-          <div className="font-mono text-2xl font-bold tabular-nums text-teal-800 dark:text-teal-300">
+        <div className="nia-card rounded-3xl p-5 sm:p-6 nia-surface">
+          <div className="font-mono text-2xl font-bold tabular-nums text-[#0B4F4A] dark:text-teal-300">
             {quotaPct}%
           </div>
           <div className="text-sm font-semibold text-slate-900 dark:text-white mt-1">
@@ -271,7 +271,7 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
           </div>
         </div>
 
-        <div className="nia-card rounded-2xl p-5 sm:p-6 nia-surface">
+        <div className="nia-card rounded-3xl p-5 sm:p-6 nia-surface">
           <div className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
             {passes.length}
           </div>
@@ -283,7 +283,7 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
           </div>
         </div>
 
-        <div className="nia-card rounded-2xl p-5 sm:p-6 nia-surface">
+        <div className="nia-card rounded-3xl p-5 sm:p-6 nia-surface">
           <div className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
             {totalTripsMonth}
           </div>
@@ -295,7 +295,7 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
           </div>
         </div>
 
-        <div className="nia-card rounded-2xl p-5 sm:p-6 nia-surface">
+        <div className="nia-card rounded-3xl p-5 sm:p-6 nia-surface">
           <div className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
             {formatKes(totalMonthlySpendKes)}
           </div>
@@ -313,7 +313,7 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
         <form
           onSubmit={handleCreatePass}
           noValidate
-          className="nia-card rounded-2xl p-6 sm:p-7 space-y-4 nia-surface"
+          className="nia-card rounded-3xl p-6 sm:p-7 space-y-4 nia-surface"
         >
           <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
             Issue New Employee Commute Pass
@@ -459,13 +459,13 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] shadow-xs transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C84B14] text-white text-xs font-semibold hover:bg-[#A53B0C] shadow-xs transition-colors"
             >
               Issue Commute Pass
             </button>
@@ -476,9 +476,9 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
       {/* Employee Commute Pass Table */}
       <section
         aria-labelledby="employer-passes-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 nia-surface"
+        className="nia-card rounded-3xl p-6 sm:p-7 nia-surface"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200/80 dark:border-slate-800">
           <div>
             <h2
               id="employer-passes-heading"
@@ -559,11 +559,11 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
       {/* Transit Cost Estimation & Monthly Savings Tool */}
       <section
         aria-labelledby="employer-estimator-heading"
-        className="nia-card rounded-2xl p-6 sm:p-7 space-y-5 nia-surface"
+        className="nia-card rounded-3xl p-6 sm:p-7 space-y-5 nia-surface"
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-stone-200/80 dark:border-slate-800">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-teal-800 dark:text-teal-300">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0B4F4A] dark:text-teal-300">
               <Calculator className="w-4 h-4" aria-hidden="true" />
               <span>Employer Transit Savings Estimator</span>
             </div>
@@ -582,14 +582,14 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
             <div className="text-xs text-slate-600 dark:text-slate-300">
               Projected Monthly Savings vs. Private Taxis
             </div>
-            <div className="font-mono text-xl font-bold tabular-nums text-teal-800 dark:text-teal-300">
+            <div className="font-mono text-xl font-bold tabular-nums text-[#0B4F4A] dark:text-teal-300">
               {formatKes(costProjection.savingsVsTaxiMonthly)} / mo
             </div>
           </div>
         </div>
 
         {/* Interactive Estimator Controls */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700">
           <div>
             <label
               htmlFor="est-employees-input"
@@ -694,20 +694,20 @@ export const EmployerView: React.FC<EmployerViewProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr className="bg-teal-50/50 dark:bg-teal-950/40">
+              <tr className="bg-[#0B4F4A]/[0.06] dark:bg-teal-950/40">
                 <th
                   scope="row"
-                  className="py-3.5 pr-4 font-semibold text-teal-900 dark:text-teal-200 whitespace-nowrap text-left"
+                  className="py-3.5 pr-4 font-semibold text-[#0B4F4A] dark:text-teal-200 whitespace-nowrap text-left"
                 >
                   Nia Corporate Commute Pass
                 </th>
                 <td className="py-3.5 px-4 font-mono text-xs tabular-nums text-right text-slate-900 dark:text-white whitespace-nowrap">
                   {formatKes(costProjection.benchmark.niaPerTrip)}
                 </td>
-                <td className="py-3.5 px-4 font-mono text-sm font-bold tabular-nums text-right text-teal-900 dark:text-teal-200 whitespace-nowrap">
+                <td className="py-3.5 px-4 font-mono text-sm font-bold tabular-nums text-right text-[#0B4F4A] dark:text-teal-200 whitespace-nowrap">
                   {formatKes(costProjection.niaMonthly)}
                 </td>
-                <td className="py-3.5 px-4 font-mono text-xs font-semibold tabular-nums text-right text-teal-800 dark:text-teal-300 whitespace-nowrap">
+                <td className="py-3.5 px-4 font-mono text-xs font-semibold tabular-nums text-right text-[#0B4F4A] dark:text-teal-300 whitespace-nowrap">
                   Baseline (18% pass discount)
                 </td>
                 <td className="py-3.5 pl-4 text-xs text-slate-700 dark:text-slate-200">

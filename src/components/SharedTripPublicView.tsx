@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { RideRequest, RideStatus } from '../types/nia';
 import { ASSETS, getRideStatusLabel } from '../data/mockNairobiData';
+import { NiaLogo } from './NiaLogo';
 
 interface SharedTripPublicViewProps {
   ride: RideRequest | null;
@@ -48,18 +49,16 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
 
   if (!ride) {
     return (
-      <div className="min-h-screen bg-[#f4f6f8] dark:bg-[#08101c] text-slate-900 dark:text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-[#F6F5F0] dark:bg-[#0B1117] text-slate-900 dark:text-slate-100 flex flex-col">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <header className="sticky top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between nia-surface">
-          <span className="font-display text-2xl font-bold tracking-tight text-[#0F2942] dark:text-white">
-            Nia
-          </span>
+        <header className="sticky top-0 z-20 bg-[#F6F5F0]/90 dark:bg-[#0B1117]/90 backdrop-blur-md border-b border-stone-200/80 dark:border-slate-800 px-6 py-4 flex items-center justify-between nia-surface">
+          <NiaLogo size="sm" showTagline />
           <button
             type="button"
             onClick={onExitPublicView}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-stone-50 dark:hover:bg-slate-700 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Open Nia Workspace</span>
@@ -72,7 +71,7 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
         >
           <section
             aria-labelledby="shared-not-found-heading"
-            className="max-w-md w-full nia-card rounded-2xl p-8 text-center space-y-4 nia-surface"
+            className="max-w-md w-full nia-card rounded-3xl p-8 text-center space-y-4 nia-surface"
           >
             <h1
               id="shared-not-found-heading"
@@ -88,7 +87,7 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
             <button
               type="button"
               onClick={onExitPublicView}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F2942] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-teal-600 shadow-xs transition-colors"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B4F4A] dark:bg-teal-700 text-white text-xs font-semibold hover:bg-[#083D39] dark:hover:bg-teal-600 shadow-xs transition-colors"
             >
               Return to Nia
             </button>
@@ -113,18 +112,16 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
   const lng = (36.7862 + (liveProgressPct / 100) * 0.0254).toFixed(4);
 
   return (
-    <div className="min-h-screen bg-[#f4f6f8] dark:bg-[#08101c] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F6F5F0] dark:bg-[#0B1117] text-slate-900 dark:text-slate-100 flex flex-col">
       <a href="#main-content" className="skip-link">
         Skip to live trip status
       </a>
 
       {/* Clean Public Header */}
-      <header className="sticky top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-4 nia-surface">
+      <header className="sticky top-0 z-20 bg-[#F6F5F0]/90 dark:bg-[#0B1117]/90 backdrop-blur-md border-b border-stone-200/80 dark:border-slate-800 px-4 sm:px-6 py-4 nia-surface">
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-            <span className="font-display text-2xl font-bold tracking-tight text-[#0F2942] dark:text-white">
-              Nia
-            </span>
+          <div className="flex flex-wrap items-center gap-3 min-w-0">
+            <NiaLogo size="sm" />
             <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
               Shared Live Trip · Friends & Family View (Demo live telemetry)
             </span>
@@ -133,7 +130,7 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
           <button
             type="button"
             onClick={onExitPublicView}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-stone-50 dark:hover:bg-slate-700 transition-colors shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to Workspace</span>
@@ -255,7 +252,7 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
                 strokeDashoffset={540 - (540 * liveProgressPct) / 100}
               />
 
-              <circle cx="70" cy="120" r="9" fill="#0F2942" />
+              <circle cx="70" cy="120" r="9" fill="#0B4F4A" />
               <circle cx="70" cy="120" r="4" fill="#ffffff" />
               <text
                 x="70"
@@ -289,7 +286,7 @@ export const SharedTripPublicView: React.FC<SharedTripPublicViewProps> = ({
                       width="30"
                       height="30"
                       rx="8"
-                      fill="#C2410C"
+                      fill="#C84B14"
                     />
                     <circle cx="0" cy="0" r="5" fill="#ffffff" />
                     <text

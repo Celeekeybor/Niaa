@@ -221,7 +221,7 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({
             className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2942] dark:text-teal-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B4F4A] dark:text-teal-300">
                 <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Nia Voice Guide</span>
               </span>
@@ -242,7 +242,7 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({
                     onClick={onStopVoiceGuide}
                     className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   >
-                    <Square className="w-3.5 h-3.5 text-[#C2410C]" aria-hidden="true" />
+                    <Square className="w-3.5 h-3.5 text-[#C84B14]" aria-hidden="true" />
                     <span>Stop</span>
                   </button>
                 )}
@@ -303,7 +303,7 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({
             <button
               type="button"
               onClick={() => handleDirectNotify('ambulance')}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0F2942] text-white text-xs font-semibold hover:bg-slate-800 shadow-xs transition-colors text-center"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0B4F4A] text-white text-xs font-semibold hover:bg-[#083D39] shadow-xs transition-colors text-center"
             >
               <Cross className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>One-Tap Notify Ambulance</span>
