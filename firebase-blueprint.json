@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII account profile and workspace role configuration for an authenticated Nia user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full name shown in the Nia workspace.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "description": "Primary Nia user role selected during sign-up or profile update.",
+          "enum": ["rider", "caregiver", "driver", "employer", "hospital"]
+        },
+        "neighborhood": {
+          "type": "string",
+          "description": "Primary Nairobi neighborhood or corridor.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "mobilityFocus": {
+          "type": "string",
+          "description": "Accessibility profile focus for bookings and UI guidance.",
+          "enum": [
+            "wheelchair",
+            "blind_low_vision",
+            "deaf_hard_of_hearing",
+            "neurological_cp",
+            "elderly_temporary",
+            "general_support"
+          ]
+        },
+        "onboardingComplete": {
+          "type": "boolean",
+          "description": "Whether the user completed initial Nia account onboarding."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest account profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "neighborhood",
+        "mobilityFocus",
+        "onboardingComplete",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII contact details for an authenticated Nia user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Authentication UID matching parent userId.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional Kenyan mobile number for M-Pesa or caregiver alerts.",
+          "minLength": 0,
+          "maxLength": 24,
+          "pattern": "^(\\+?[0-9\\s\\-]{7,20})?$"
+        },
+        "emergencyContact": {
+          "type": "string",
+          "description": "Optional trusted emergency contact name and number.",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private info was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private info was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "phone",
+        "emergencyContact",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Publicly non-PII user account record keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateInfo"
+      },
+      "description": "Isolated private contact PII subcollection restricted strictly to the owning user."
+    }
+  }
+}

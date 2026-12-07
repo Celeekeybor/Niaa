@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --nia-bg: #f4f6f8;
+    --nia-surface: #ffffff;
+    --nia-surface-alt: #f8fafc;
+    --nia-border: rgba(203, 213, 225, 0.85);
+    --nia-border-strong: #64748b;
+    --nia-text: #0f172a;
+    --nia-text-muted: #475569;
+    --nia-navy: #0f2942;
+    --nia-teal: #0f766e;
+    --nia-orange: #c2410c;
+    --nia-danger: #b91c1c;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--nia-bg);
+    color: var(--nia-text);
+    line-height: 1.6;
+  }
+
+  html.dark {
+    --nia-bg: #08101c;
+    --nia-surface: #0f1b2d;
+    --nia-surface-alt: #16243a;
+    --nia-border: rgba(51, 65, 85, 0.85);
+    --nia-border-strong: #64748b;
+    --nia-text: #e2e8f0;
+    --nia-text-muted: #cbd5e1;
+  }
+
+  html.dark body {
+    background-color: var(--nia-bg);
+    color: var(--nia-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: #0f766e;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25);
+  }
+
+  html.dark input:not([type="checkbox"]):not([type="radio"]):focus,
+  html.dark select:focus,
+  html.dark textarea:focus {
+    border-color: #2dd4bf;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.28);
+  }
+
+  /* WCAG 2.2 AA+ visible keyboard focus indicators */
+  *:focus-visible,
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #c2410c;
+    outline-offset: 2px;
+  }
+
+  html.dark *:focus-visible,
+  html.dark input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  html.dark select:focus-visible,
+  html.dark textarea:focus-visible {
+    outline: 3px solid #fb923c;
+    outline-offset: 2px;
+  }
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: #0f2942;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 0 0 0.5rem 0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  outline: 3px solid #fb923c;
+  outline-offset: 2px;
+}
+
+.nia-card {
+  background-color: var(--nia-surface);
+  border: 1px solid var(--nia-border);
+  box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04),
+    0 6px 18px -6px rgba(15, 41, 66, 0.05);
+}
+
+html.dark .nia-card {
+  background-color: var(--nia-surface);
+  border: 1px solid var(--nia-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.nia-surface-alt {
+  background-color: var(--nia-surface-alt);
+  border: 1px solid var(--nia-border);
+}
+
+.nia-hairline {
+  border-color: var(--nia-border);
+}
+
+/* Accessibility setting: Text scaling (100%, 115%, 130%) */
+html.nia-text-large {
+  font-size: 115%;
+}
+
+html.nia-text-xlarge {
+  font-size: 130%;
+}
+
+/* Accessibility setting: High-contrast mode (WCAG AAA pairs) */
+html.nia-high-contrast {
+  --nia-bg: #ffffff;
+  --nia-surface: #ffffff;
+  --nia-surface-alt: #ffffff;
+  --nia-border: #000000;
+  --nia-border-strong: #000000;
+  --nia-text: #000000;
+  --nia-text-muted: #0f172a;
+}
+
+html.nia-high-contrast.dark {
+  --nia-bg: #000000;
+  --nia-surface: #000000;
+  --nia-surface-alt: #000000;
+  --nia-border: #ffffff;
+  --nia-border-strong: #ffffff;
+  --nia-text: #ffffff;
+  --nia-text-muted: #f8fafc;
+}
+
+html.nia-high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.nia-high-contrast.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.nia-high-contrast .nia-surface,
+html.nia-high-contrast .nia-surface-alt,
+html.nia-high-contrast .nia-card {
+  background-color: #ffffff !important;
+  border-color: #000000 !important;
+  border-width: 2px !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+html.nia-high-contrast.dark .nia-surface,
+html.nia-high-contrast.dark .nia-surface-alt,
+html.nia-high-contrast.dark .nia-card {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+  border-width: 2px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.nia-high-contrast .nia-muted {
+  color: #0f172a !important;
+}
+
+html.nia-high-contrast.dark .nia-muted {
+  color: #f8fafc !important;
+}
+
+html.nia-high-contrast button,
+html.nia-high-contrast a[href],
+html.nia-high-contrast input,
+html.nia-high-contrast select,
+html.nia-high-contrast textarea {
+  border-width: 2px !important;
+}
+
+html.nia-high-contrast a,
+html.nia-high-contrast button {
+  text-underline-offset: 3px;
+}
+
+/* Accessibility setting: Larger touch targets (>= 48px) */
+html.nia-large-buttons button:not([data-compact-control="true"]),
+html.nia-large-buttons a[href]:not(.skip-link),
+html.nia-large-buttons select,
+html.nia-large-buttons input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 48px;
+}
+
+/* Accessibility setting: Dyslexia-friendly font (Lexend + Atkinson Hyperlegible) */
+html.nia-dyslexic-font body,
+html.nia-dyslexic-font h1,
+html.nia-dyslexic-font h2,
+html.nia-dyslexic-font h3,
+html.nia-dyslexic-font h4,
+html.nia-dyslexic-font .font-display {
+  font-family: 'Lexend', 'Atkinson Hyperlegible', system-ui, sans-serif !important;
+  letter-spacing: 0.02em !important;
+  word-spacing: 0.08em;
+}
+
+/* Accessibility setting: Increased spacing */
+html.nia-increased-spacing body {
+  line-height: 1.85 !important;
+  letter-spacing: 0.02em;
+}
+
+html.nia-increased-spacing p,
+html.nia-increased-spacing li,
+html.nia-increased-spacing dd,
+html.nia-increased-spacing dt {
+  line-height: 1.85 !important;
+}
+
+/* Accessibility setting: Simplified reading mode (distraction-free, comfortable measure) */
+html.nia-simplified-reading .nia-reading-constrain {
+  max-width: 65ch;
+}
+
+html.nia-simplified-reading .nia-hide-in-simplified {
+  display: none !important;
+}
+
+/* Windows High Contrast Mode (forced-colors) resilience */
+@media (forced-colors: active) {
+  .nia-card,
+  .nia-surface {
+    border: 1px solid CanvasText !important;
+  }
+  input,
+  select,
+  textarea {
+    border: 1px solid CanvasText !important;
+  }
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-checked="true"],
+  [aria-current] {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+  svg text {
+    fill: CanvasText;
+  }
+  *:focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility setting: Reduced motion + OS prefers-reduced-motion */
+html.nia-reduced-motion,
+html.nia-reduced-motion * {
+  scroll-behavior: auto !important;
+}
+
+html.nia-reduced-motion *,
+html.nia-reduced-motion *::before,
+html.nia-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
